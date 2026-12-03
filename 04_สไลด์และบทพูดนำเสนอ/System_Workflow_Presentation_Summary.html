@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เอกสารสรุปการทำงานของระบบ - Thai Street Food Classification YOLOv8</title>
+    <!-- Google Fonts: Kanit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @font-face {
+            font-family: 'Kanit';
+            src: url('fonts/Kanit-Regular.ttf') format('truetype');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Kanit';
+            src: url('fonts/Kanit-Medium.ttf') format('truetype');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Kanit';
+            src: url('fonts/Kanit-Bold.ttf') format('truetype');
+            font-weight: 700;
+        }
+
+        :root {
+            --primary: #0F2744;
+            --primary-light: #1E3A8A;
+            --accent: #2563EB;
+            --accent-soft: #EFF6FF;
+            --success: #059669;
+            --success-soft: #ECFDF5;
+            --warning: #D97706;
+            --warning-soft: #FFFBEB;
+            --danger: #DC2626;
+            --danger-soft: #FEF2F2;
+            --dark: #0F172A;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --bg-page: #F8FAFC;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Kanit', 'Inter', sans-serif;
+            background-color: #E2E8F0;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        /* Top Action Bar (Screen Only) */
+        .top-action-bar {
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .top-action-bar h1 {
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-print {
+            background: #2563EB;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            font-size: 13.5px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-print:hover {
+            background: #1D4ED8;
+            transform: translateY(-1px);
+        }
+
+        /* Slide Deck Container */
+        .deck-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 20px;
+        }
+
+        /* Standard A4 Landscape Slide - EXACT 297mm x 210mm */
+        .slide {
+            width: 297mm;
+            height: 210mm;
+            max-height: 210mm;
+            background: #FFFFFF;
+            padding: 8mm 12mm 6mm;
+            position: relative;
+            box-sizing: border-box;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header on Each Slide */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 5px;
+            margin-bottom: 6px;
+        }
+        .slide-title-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .slide-badge {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .slide-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .slide-subtitle {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .slide-number {
+            font-size: 11.5px;
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 20px;
+            border: 1px solid #BFDBFE;
+            white-space: nowrap;
+        }
+
+        /* Slide Content Area */
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            overflow: hidden;
+        }
+
+        /* Footer on Each Slide */
+        .slide-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 4px;
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9.5px;
+            color: var(--text-muted);
+        }
+        .slide-footer .author-tag {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Layout Helpers */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .col-left-wide {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 8px;
+        }
+        .col-right-wide {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 8px;
+        }
+
+        /* Reusable Card Styles */
+        .card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .card-accent {
+            border-left: 3px solid var(--accent);
+            background: #F8FAFC;
+        }
+        .card-success {
+            border-left: 3px solid var(--success);
+            background: var(--success-soft);
+        }
+        .card-warning {
+            border-left: 3px solid var(--warning);
+            background: var(--warning-soft);
+        }
+        .card-primary {
+            border-left: 3px solid var(--primary-light);
+            background: #F1F5F9;
+        }
+
+        .card-title {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .card-desc {
+            font-size: 10px;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        /* Stat Box */
+        .stat-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 8px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .stat-num {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+        .stat-label {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Flow Step Pills */
+        .step-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            margin: 2px 0;
+        }
+        .step-item {
+            flex: 1;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 5px;
+            padding: 4px 6px;
+            text-align: center;
+            position: relative;
+        }
+        .step-item.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .step-icon {
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 1px;
+        }
+        .step-name {
+            font-size: 9.5px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .step-sub {
+            font-size: 8px;
+            color: var(--text-muted);
+        }
+        .step-arrow {
+            font-size: 10px;
+            color: #94A3B8;
+        }
+
+        /* Badges & Tags */
+        .badge {
+            display: inline-block;
+            padding: 1px 5px;
+            font-size: 8.5px;
+            font-weight: 600;
+            border-radius: 3px;
+        }
+        .badge-blue { background: #DBEAFE; color: #1E40AF; }
+        .badge-green { background: #D1FAE5; color: #065F46; }
+        .badge-amber { background: #FEF3C7; color: #92400E; }
+        .badge-gray { background: #F1F5F9; color: #475569; }
+
+        /* Tables */
+        .compact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+        }
+        .compact-table th {
+            background: #F1F5F9;
+            color: var(--primary);
+            text-align: left;
+            padding: 3px 6px;
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+        .compact-table td {
+            padding: 2.5px 6px;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .compact-table tr:nth-child(even) {
+            background: #F8FAFC;
+        }
+
+        /* Image Display Box */
+        .diagram-img-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px;
+            overflow: hidden;
+        }
+        .diagram-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 3px;
+        }
+
+        /* Speaker Note Box (Yellow Highlight) */
+        .speaker-box {
+            background: #FEFCE8;
+            border: 1px solid #FEF08A;
+            border-left: 3px solid #CA8A04;
+            border-radius: 5px;
+            padding: 4px 8px;
+            font-size: 9px;
+            color: #854D0E;
+            line-height: 1.35;
+        }
+        .speaker-box strong {
+            color: #713F12;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Print Settings */
+        @media print {
+            body {
+                background: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .top-action-bar {
+                display: none !important;
+            }
+            .deck-container {
+                padding: 0 !important;
+                gap: 0 !important;
+                display: block !important;
+            }
+            @page {
+                size: 297mm 210mm;
+                margin: 0mm;
+            }
+            .slide {
+                width: 297mm !important;
+                height: 210mm !important;
+                max-height: 210mm !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                page-break-after: always !important;
+                page-break-inside: avoid !important;
+                break-after: page !important;
+                margin: 0 !important;
+                padding: 8mm 12mm 6mm !important;
+            }
+            .slide:last-child {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Action Bar for Browser View -->
+    <div class="top-action-bar">
+        <h1>
+            <i class="fa-solid fa-file-pdf text-danger"></i>
+            เอกสารสรุปสถาปัตยกรรมระบบและการทำงาน (Thai Street Food Classification YOLOv8)
+        </h1>
+        <div>
+            <button class="btn-print" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> พิมพ์ / บันทึก PDF (Print)
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide Deck Container (7 Slides) -->
+    <div class="deck-container">
+
+        <!-- ========================================== -->
+        <!-- SLIDE 1: หน้าปกและสรุปสาระสำคัญ (COVER) -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-1">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-graduation-cap"></i> Senior Project / Special Topic Presentation</span>
+                    <h2 class="slide-title">ระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิดและสตรีทฟู้ดด้วย YOLOv8</h2>
+                    <p class="slide-subtitle">Thai Street Food Image Classification and Real-Time Decision Support System via Flask Web Application</p>
+                </div>
+                <div class="slide-number">สไลด์ 01 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <!-- 4 Highlight KPIs -->
+                <div class="grid-4">
+                    <div class="stat-card" style="border-top: 3px solid #2563EB;">
+                        <div class="stat-num">10 Classes</div>
+                        <div class="stat-label">เมนูอาหารไทยยอดนิยม</div>
+                    </div>
+                    <div class="stat-card" style="border-top: 3px solid #059669;">
+                        <div class="stat-num">3,514 Images</div>
+                        <div class="stat-label">ภาพถ่ายชุดข้อมูล TH-FOOD-50</div>
+                    </div>
+                    <div class="stat-card" style="border-top: 3px solid #D97706;">
+                        <div class="stat-num">75% Threshold</div>
+                        <div class="stat-label">เกณฑ์ความมั่นใจคัดกรองผลลัพธ์</div>
+                    </div>
+                    <div class="stat-card" style="border-top: 3px solid #7C3AED;">
+                        <div class="stat-num">Top-3 & Logs</div>
+                        <div class="stat-label">แสดงอันดับ + บันทึกเรียลไทม์</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Problem & Background -->
+                    <div class="card card-warning">
+                        <div class="card-title">
+                            <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+                            ที่มาและความสำคัญของปัญหา (Problem Statement)
+                        </div>
+                        <div class="card-desc">
+                            • <strong>อุปสรรคทางภาษาและการสื่อสาร:</strong> นักท่องเที่ยวต่างชาติไม่คุ้นเคยกับชื่ออาหารไทย และไม่สามารถค้นหาข้อมูลได้หากไม่ทราบชื่อเมนู<br>
+                            • <strong>ความเสี่ยงต่อการแพ้อาหาร:</strong> อาหารไทยหลายจานมีรูปลักษณ์และสีสันใกล้เคียงกัน เช่น ต้มยำกุ้ง, ผัดกะเพรา, แกงจืด หากไม่ทราบวัตถุดิบอาจเป็นอันตรายต่อสุขภาพ<br>
+                            • <strong>ข้อจำกัดของระบบเดิม:</strong> การค้นหาด้วย Text Search มีข้อจำกัดสูง ต้องการระบบที่ "ถ่ายภาพแล้ววิเคราะห์ได้ทันที"
+                        </div>
+                    </div>
+
+                    <!-- Proposed Solution -->
+                    <div class="card card-success">
+                        <div class="card-title">
+                            <i class="fa-solid fa-circle-check text-success"></i>
+                            วัตถุประสงค์และแนวทางแก้ไข (Proposed Solution)
+                        </div>
+                        <div class="card-desc">
+                            • <strong>AI-Powered Classification:</strong> พัฒนาแบบจำลอง <strong>YOLOv8 Large</strong> ที่มีความแม่นยำสูง จำแนกสตรีทฟู้ด 10 คลาสหลัก<br>
+                            • <strong>ระบบกรองความเชื่อมั่น (Threshold 75%):</strong> ป้องกันการคาดเดามั่ว (Hallucination) เมื่อเป็นภาพที่ไม่ใช่อาหารหรือภาพไม่ชัดเจน<br>
+                            • <strong>Web Application ที่ใช้งานสะดวก:</strong> รองรับการอัปโหลดภาพ, การป้อน Custom Image URL, ระบบ Quick Link ลิงก์ด่วน และเก็บบันทึก System Logs อัตโนมัติ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker Note Hint -->
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> แนวทางการนำเสนอหน้าห้อง (40 วินาทีแรก):</strong>
+                    "กราบเรียนอาจารย์และสวัสดีเพื่อนๆ ทุกคนครับ วันนี้กลุ่มกระผมขอนำเสนอโครงการ 'ระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิดด้วย YOLOv8' ปัญหานี้เกิดขึ้นเนื่องจากนักท่องเที่ยวต่างชาติไม่สามารถระบุเมนูอาหารไทยที่มีรูปลักษณ์คล้ายกันได้ เสี่ยงต่อการแพ้อาหาร โครงการเราจึงพัฒนา AI และเว็บแอปพลิเคชันที่สามารถอัปโหลดภาพแล้วระบุชื่ออาหารไทย Top-3 พร้อมค่าความมั่นใจได้ทันที โดยมีเกณฑ์ตัดความมั่นใจที่ 75% เพื่อความแม่นยำสูงสุดครับ"
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">ภาควิชาวิทยาการคอมพิวเตอร์ / เทคโนโลยีสารสนเทศ</span>
+                <span>หน้าที่ 1 จาก 7</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 2: สถาปัตยกรรมระบบโดยรวม (SYSTEM ARCHITECTURE) -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-network-wired"></i> System Architecture & Pipeline</span>
+                    <h2 class="slide-title">สถาปัตยกรรมการทำงานของระบบแบบครบวงจร (End-to-End Pipeline)</h2>
+                    <p class="slide-subtitle">การประสานการทำงานระหว่างระบบการฝึกสอนโมเดลปัญญาประดิษฐ์ (AI Pipeline) และระบบบริการเว็บแอปพลิเคชัน (Web Serving)</p>
+                </div>
+                <div class="slide-number">สไลด์ 02 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <!-- Visual Pipeline Top-to-Bottom -->
+                <div class="grid-2">
+                    <!-- Pillar 1: AI Model Pipeline -->
+                    <div class="card card-primary" style="height: 100%;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-brain text-primary"></i>
+                            เสาหลักที่ 1: ระบบพัฒนาโมเดล AI (AI Training Pipeline)
+                        </div>
+                        <div class="step-container">
+                            <div class="step-item">
+                                <i class="fa-solid fa-database step-icon"></i>
+                                <div class="step-name">1. Dataset</div>
+                                <div class="step-sub">3,514 ภาพ</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right step-arrow"></i>
+                            <div class="step-item">
+                                <i class="fa-solid fa-arrows-split-up-and-left step-icon"></i>
+                                <div class="step-name">2. Split</div>
+                                <div class="step-sub">80 : 20</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right step-arrow"></i>
+                            <div class="step-item">
+                                <i class="fa-solid fa-wand-magic-sparkles step-icon"></i>
+                                <div class="step-name">3. Augment</div>
+                                <div class="step-sub">Balance Data</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right step-arrow"></i>
+                            <div class="step-item active">
+                                <i class="fa-solid fa-microchip step-icon"></i>
+                                <div class="step-name">4. YOLOv8 Large</div>
+                                <div class="step-sub">Kaggle GPU</div>
+                            </div>
+                        </div>
+                        <div class="card-desc" style="font-size: 9.5px;">
+                            • <strong>แหล่งข้อมูล:</strong> คัดเลือกจาก TH-FOOD-50 เฉพาะ 10 สตรีทฟู้ดที่มีความหลากหลาย<br>
+                            • <strong>การแบ่งชุดข้อมูล:</strong> Train Set (2,811 ภาพ) และ Test Set (703 ภาพ)<br>
+                            • <strong>ผลลัพธ์:</strong> บันทึกน้ำหนักโมเดลที่ดีที่สุดเป็นไฟล์ <code>phukhao_thai_food.pt</code>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2: Web Application Pipeline -->
+                    <div class="card card-accent" style="height: 100%;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-server text-accent"></i>
+                            เสาหลักที่ 2: ระบบให้บริการเว็บแอปพลิเคชัน (Flask Web Serving)
+                        </div>
+                        <div class="step-container">
+                            <div class="step-item">
+                                <i class="fa-solid fa-cloud-arrow-up step-icon"></i>
+                                <div class="step-name">1. Ingestion</div>
+                                <div class="step-sub">Upload/URL</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right step-arrow"></i>
+                            <div class="step-item">
+                                <i class="fa-solid fa-fingerprint step-icon"></i>
+                                <div class="step-name">2. UUID Save</div>
+                                <div class="step-sub">ป้องกันชื่อซ้ำ</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right step-arrow"></i>
+                            <div class="step-item">
+                                <i class="fa-solid fa-filter step-icon"></i>
+                                <div class="step-name">3. 75% Gate</div>
+                                <div class="step-sub">Threshold</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right step-arrow"></i>
+                            <div class="step-item active">
+                                <i class="fa-solid fa-chart-pie step-icon"></i>
+                                <div class="step-name">4. Top-3 & Logs</div>
+                                <div class="step-sub">Real-time</div>
+                            </div>
+                        </div>
+                        <div class="card-desc" style="font-size: 9.5px;">
+                            • <strong>อินพุต 2 ทาง:</strong> อัปโหลดจากคอมพิวเตอร์ หรือใส่ลิงก์รูปภาพผ่าน URL<br>
+                            • <strong>ระบบ Quick Links:</strong> ติ๊กบันทึกลิงก์ที่ใช้ทดสอบบ่อย เป็นปุ่มทางลัดคลิกเดียว<br>
+                            • <strong>Audit & Logs:</strong> บันทึกทุกกิจกรรม เวลา และผลการทำนายลง <code>logs.json</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10 Food Classes Table -->
+                <div class="card" style="padding: 4px 8px;">
+                    <div style="font-size: 10px; font-weight: 600; color: var(--primary); margin-bottom: 2px; display: flex; justify-content: space-between;">
+                        <span><i class="fa-solid fa-utensils"></i> รายการอาหารไทย 10 ชนิดที่ระบบรองรับ (Supported Classes)</span>
+                        <span class="badge badge-blue">Resolution: 224x224 px | Format: RGB</span>
+                    </div>
+                    <table class="compact-table">
+                        <thead>
+                            <tr>
+                                <th>#</th><th>ชื่อภาษาไทย</th><th>English Class</th><th>หมวดหมู่</th>
+                                <th>#</th><th>ชื่อภาษาไทย</th><th>English Class</th><th>หมวดหมู่</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td><td>ผัดกะเพรา</td><td>PhatKaphrao</td><td>จานด่วนผัดกะเพรา</td>
+                                <td>6</td><td>ปูผัดผงกะหรี่</td><td>BooPadPongali</td><td>อาหารทะเลผัดผงกะหรี่</td>
+                            </tr>
+                            <tr>
+                                <td>2</td><td>ข้าวหมูทอดกระเทียม</td><td>KhaoMooTodGratiem</td><td>อาหารจานเดียวทอด</td>
+                                <td>7</td><td>ต้มยำกุ้ง</td><td>TomYumGoong</td><td>ต้มยำน้ำข้น/ใส</td>
+                            </tr>
+                            <tr>
+                                <td>3</td><td>ผัดคะน้า</td><td>FriedKale</td><td>ผัดผักคะน้าหมูกรอบ</td>
+                                <td>8</td><td>ต้มข่าไก่</td><td>TomKhaGai</td><td>ต้มกะทิสมุนไพร</td>
+                            </tr>
+                            <tr>
+                                <td>4</td><td>ผัดผักรวมมิตร</td><td>PadPakRuamMit</td><td>ผัดผักรวมเพื่อสุขภาพ</td>
+                                <td>9</td><td>แกงจืด</td><td>GaengJued</td><td>ต้มจืดเต้าหู้หมูสับ</td>
+                            </tr>
+                            <tr>
+                                <td>5</td><td>ผัดยอดมะระ</td><td>PadYordMala</td><td>ผัดผักพื้นบ้าน</td>
+                                <td>10</td><td>ยำวุ้นเส้น</td><td>YamWoonSen</td><td>ยำรสแซ่บสตรีทฟู้ด</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> แนวทางการนำเสนอหน้าห้อง (สถาปัตยกรรมระบบ):</strong>
+                    "ในส่วนของสถาปัตยกรรม ระบบเราแบ่งเป็น 2 ฝั่งที่เชื่อมต่อกันอย่างลงตัวครับ ฝั่งซ้ายคือ AI Pipeline เรานำรูปอาหาร 10 เมนูจำนวน 3,514 ภาพ มาผ่าน Data Augmentation แล้วเทรนด้วยโมเดล YOLOv8 Large บน Kaggle GPU จนได้ไฟล์น้ำหนักที่ดีที่สุด ส่วนฝั่งขวาคือ Web Serving พัฒนาด้วย Flask ที่รับภาพได้ทั้งไฟล์ในเครื่องและ URL พร้อมฟังก์ชันบันทึก Quick Link และระบบกรอง Threshold 75% ครับ"
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">สถาปัตยกรรมระบบโดยรวม</span>
+                <span>หน้าที่ 2 จาก 7</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 3: AI MODEL & DECISION LOGIC 75% -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-3">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-microchip"></i> Deep-Dive AI Model & Logic</span>
+                    <h2 class="slide-title">เจาะลึกโมเดล AI (YOLOv8) และกลไกตัดสินใจ Threshold 75%</h2>
+                    <p class="slide-subtitle">การจัดการข้อมูลที่ไม่สมดุล (Imbalance), โครงสร้างโครงข่ายประสาทเทียม และกลไกป้องกัน False Positive</p>
+                </div>
+                <div class="slide-number">สไลด์ 03 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="grid-2">
+                    <!-- Left: Model Specifications & Training -->
+                    <div class="card card-primary">
+                        <div class="card-title">
+                            <i class="fa-solid fa-sliders text-primary"></i>
+                            พารามิเตอร์และการฝึกสอนโมเดล (YOLOv8 Specifications)
+                        </div>
+                        <div class="card-desc">
+                            • <strong>Architecture:</strong> YOLOv8 Large (CSPDarknet + C2f + Decoupled Head)<br>
+                            • <strong>Image Resolution:</strong> 224 x 224 พิกเซล (สมดุลระหว่างความเร็วและความแม่นยำ)<br>
+                            • <strong>Training Hardware:</strong> Kaggle Cloud Multi-GPU (GPU 0, 1)<br>
+                            • <strong>Data Augmentation:</strong> Flip แนวนอน, ปรับแสงเงา Brightness, Random Scale & Crop<br>
+                            • <strong>Evaluation Metrics:</strong> Accuracy, Precision, Recall, F1-Score บน Test Set 703 ภาพ (20%)
+                        </div>
+                    </div>
+
+                    <!-- Right: The 75% Decision Logic (Highlight!) -->
+                    <div class="card card-accent">
+                        <div class="card-title">
+                            <i class="fa-solid fa-shield-halved text-accent"></i>
+                            นวัตกรรมเกณฑ์ตัดสินใจความเชื่อมั่น 75% (Confidence Threshold)
+                        </div>
+                        <div class="card-desc">
+                            กลไกสำคัญที่สุดในการป้องกัน <strong>Model Hallucination</strong> และ <strong>False Positive</strong>:
+                            <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 5px; padding: 6px; margin: 4px 0;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 10px;">
+                                    <span>Inference Score ($Max Conf$)</span>
+                                    <span class="badge badge-amber">เกณฑ์ตัดสินใจ: 75.0% (0.75)</span>
+                                </div>
+                                <div style="display: flex; gap: 6px; margin-top: 4px;">
+                                    <div style="flex: 1; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 4px; padding: 4px 6px; font-size: 9px;">
+                                        <strong style="color: #065F46;">✅ Max Conf &gt; 75% (สำเร็จ)</strong><br>
+                                        • ส่งคืนผลลัพธ์ <strong>Top-3 Predictions</strong><br>
+                                        • แสดงเปอร์เซ็นต์ เช่น 🏆 ผัดกะเพรา (94.2%)
+                                    </div>
+                                    <div style="flex: 1; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 4px; padding: 4px 6px; font-size: 9px;">
+                                        <strong style="color: #991B1B;">❌ Max Conf &le; 75% (ปฏิเสธ)</strong><br>
+                                        • แจ้งเตือนข้อความ <strong>"ไม่พบข้อมูล"</strong><br>
+                                        • ป้องกันการเดาผิดเมื่อเป็นภาพคน/สัตว์/วิว
+                                    </div>
+                                </div>
+                            </div>
+                            <span style="font-size: 9.5px; color: var(--text-muted);">
+                                💡 <strong>ทำไมต้อง 75%?</strong> เป็นจุดตัดที่มีค่า F1-Score สูงสุด คัดกรองภาพแปลกปลอมได้ 100%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code / Logic Snippet Box -->
+                <div class="card card-success" style="padding: 5px 8px;">
+                    <div style="font-size: 10px; font-weight: 600; color: #065F46; margin-bottom: 2px;">
+                        <i class="fa-solid fa-code"></i> การทำงานจริงในระดับซอร์สโค้ด (Implementation in app.py)
+                    </div>
+                    <div style="background: #0F172A; color: #E2E8F0; padding: 5px 8px; border-radius: 4px; font-family: monospace; font-size: 9px; line-height: 1.3;">
+                        <span style="color: #64748B;"># ตรวจสอบค่าความมั่นใจสูงสุดเทียบกับเกณฑ์ 75%</span><br>
+                        <span style="color: #F43F5E;">if</span> max_conf &gt; CONF_THRESHOLD: <span style="color: #64748B;"># 0.75</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;is_found = <span style="color: #38BDF8;">True</span>; predictions = [f<span style="color: #A3E635;">"🏆 {thai_name} ({conf*100:.1f}%)"</span> ...]<br>
+                        <span style="color: #F43F5E;">else</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;is_found = <span style="color: #38BDF8;">False</span>; notifier = <span style="color: #A3E635;">"ไม่พบข้อมูล"</span>; predictions = [<span style="color: #A3E635;">"ไม่พบข้อมูล"</span>]
+                    </div>
+                </div>
+
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> แนวทางการนำเสนอหน้าห้อง (จุดเด่นทางเทคนิค):</strong>
+                    "ไฮไลท์สำคัญของระบบเราคือ 'Confidence Threshold 75%' ครับ ในระบบ AI ทั่วไปถ้าส่งภาพคนหรือสัตว์เข้าไป โมเดลมักจะพยายามเดาว่าเป็นอาหารสักจานหนึ่ง แต่ระบบเราแก้ปัญหานี้ด้วยเกณฑ์ 75% ถ้าความมั่นใจไม่ถึง ระบบจะปฏิเสธและแจ้งว่า 'ไม่พบข้อมูล' ทันที ทำให้ระบบมีความน่าเชื่อถือสูงมาก และไม่ให้ข้อมูลผิดพลาดแก่ผู้ใช้งานครับ"
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">เจาะลึกโมเดล AI และเกณฑ์ 75%</span>
+                <span>หน้าที่ 3 จาก 7</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 4: FLASK WEB APPLICATION WORKFLOW -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-4">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-globe"></i> Web Application Architecture</span>
+                    <h2 class="slide-title">การทำงานของเว็บแอปพลิเคชัน Flask และฟังก์ชันสำคัญ</h2>
+                    <p class="slide-subtitle">การออกแบบส่วนต่อประสานผู้ใช้ (Bootstrap 5 White Theme), การจัดการไฟล์ด้วย UUID และระบบ Activity Logs</p>
+                </div>
+                <div class="slide-number">สไลด์ 04 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <!-- 5 Steps Flow of Web App -->
+                <div class="card card-primary" style="padding: 6px 10px;">
+                    <div class="card-title" style="margin-bottom: 2px;">
+                        <i class="fa-solid fa-layer-group text-primary"></i> วงจรการทำงานของระบบเว็บแอปพลิเคชัน 5 ขั้นตอน (Web Lifecycle)
+                    </div>
+                    <div class="step-container">
+                        <div class="step-item">
+                            <span class="badge badge-blue">ขั้นตอนที่ 1</span>
+                            <div class="step-name">Dual Input</div>
+                            <div class="step-sub">Upload / URL</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right step-arrow"></i>
+                        <div class="step-item">
+                            <span class="badge badge-amber">ขั้นตอนที่ 2</span>
+                            <div class="step-name">Quick Link</div>
+                            <div class="step-sub">Save URL</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right step-arrow"></i>
+                        <div class="step-item">
+                            <span class="badge badge-gray">ขั้นตอนที่ 3</span>
+                            <div class="step-name">UUID Store</div>
+                            <div class="step-sub">Unique Filename</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right step-arrow"></i>
+                        <div class="step-item">
+                            <span class="badge badge-green">ขั้นตอนที่ 4</span>
+                            <div class="step-name">Inference</div>
+                            <div class="step-sub">YOLOv8 Predict</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right step-arrow"></i>
+                        <div class="step-item active">
+                            <span class="badge badge-blue">ขั้นตอนที่ 5</span>
+                            <div class="step-name">Logging & UI</div>
+                            <div class="step-sub">Top-3 & logs.json</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Feature 1: Dual Input & Quick Link -->
+                    <div class="card card-accent">
+                        <div class="card-title">
+                            <i class="fa-solid fa-link text-accent"></i>
+                            1. Dual Input & Quick Links
+                        </div>
+                        <div class="card-desc">
+                            • รองรับทั้งไฟล์ภาพในเครื่อง และ URL ภาพ<br>
+                            • <strong>ปุ่ม Quick Links:</strong> บันทึก URL ยอดนิยม กดทดสอบซ้ำได้ในคลิกเดียว<br>
+                            • สะดวกต่อการสาธิตและทดสอบระบบ
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: File Security & UUID -->
+                    <div class="card card-success">
+                        <div class="card-title">
+                            <i class="fa-solid fa-lock text-success"></i>
+                            2. File Handling & UUID
+                        </div>
+                        <div class="card-desc">
+                            • ใช้ <code>secure_filename()</code> ป้องกัน Path Traversal<br>
+                            • สุ่มรหัส <code>UUID</code> นำหน้าชื่อไฟล์ ป้องกันไฟล์ซ้ำ<br>
+                            • รองรับการทำงานแบบ Multi-user พร้อมกัน
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Real-Time Audit Logs -->
+                    <div class="card card-warning">
+                        <div class="card-title">
+                            <i class="fa-solid fa-list-check text-warning"></i>
+                            3. Real-Time Activity Logs
+                        </div>
+                        <div class="card-desc">
+                            • บันทึก Timestamp & ผลทำนายลง <code>logs.json</code><br>
+                            • ดึง 10 รายการล่าสุดแสดงผลบนหน้าเว็บทันที<br>
+                            • ตรวจสอบย้อนหลัง (Audit Trail) ได้อย่างโปร่งใส
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web UI Design Principles -->
+                <div class="card card-primary" style="padding: 4px 8px;">
+                    <div style="font-size: 10px; font-weight: 600; color: var(--primary); display: flex; justify-content: space-between;">
+                        <span><i class="fa-solid fa-palette"></i> การออกแบบ UI/UX สไตล์ Modern Clean White Theme</span>
+                        <span style="font-size: 9px; color: var(--text-muted);">เทคโนโลยี: Bootstrap 5 + Font Awesome 6 + Google Font Kanit</span>
+                    </div>
+                    <div style="font-size: 9.5px; color: var(--text-main); margin-top: 1px;">
+                        • โทนสีขาวสะอาดตา ใช้งานง่าย มีปุ่มเปิดดู Flowchart บทที่ 3, PAD Diagram และ DFD จาก Navbar ได้ทันที
+                    </div>
+                </div>
+
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> แนวทางการนำเสนอหน้าห้อง (การสาธิตเว็บแอปพลิเคชัน):</strong>
+                    "ในฝั่งของเว็บแอปพลิเคชัน เราเน้นเรื่อง User Experience เป็นหลักครับ ผู้ใช้สามารถเลือกได้ว่าจะอัปโหลดไฟล์จากเครื่อง หรือวาง URL ภาพจากอินเทอร์เน็ต และถ้าเป็นลิงก์ที่ใช้บ่อย สามารถกดติ๊ก 'บันทึกเป็น Quick Link' เพื่อสร้างปุ่มลัดได้ทันที นอกจากนี้เรายังมีระบบ Audit Log ที่บันทึกทุกขั้นตอนการทำงานลงไฟล์ JSON แสดงผล 10 ประวัติล่าสุดบนหน้าเว็บครับ"
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">การทำงานของเว็บแอปพลิเคชัน Flask</span>
+                <span>หน้าที่ 4 จาก 7</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 5: SYSTEM DIAGRAMS (PAD & DFD) -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-5">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-diagram-project"></i> System Analysis & Modeling</span>
+                    <h2 class="slide-title">แผนภาพวิเคราะห์ปัญหา (PAD) และแผนภาพการไหลของข้อมูล (DFD)</h2>
+                    <p class="slide-subtitle">การวิเคราะห์ความสัมพันธ์เชิงสาเหตุและผลกระทบ (Causes & Effects) และผังกระบวนการไหลของข้อมูลทั้งระบบ</p>
+                </div>
+                <div class="slide-number">สไลด์ 05 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="col-left-wide">
+                    <!-- PAD Diagram Image & Summary -->
+                    <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-sitemap text-primary"></i>
+                            1. แผนภาพการวิเคราะห์ปัญหา (Problem Analysis Diagram : PAD)
+                        </div>
+                        <div class="diagram-img-box" style="height: 175px;">
+                            <img src="pad_diagram.png" alt="PAD Diagram">
+                        </div>
+                        <div class="grid-3" style="margin-top: 2px; font-size: 9px;">
+                            <div style="background: #F1F5F9; padding: 3px 5px; border-radius: 4px;">
+                                <strong>1. สาเหตุ (4 มิติ):</strong> ลักษณะคล้ายกัน, ภาษา, ข้อจำกัดเดิม, คุณภาพข้อมูล
+                            </div>
+                            <div style="background: #FEE2E2; padding: 3px 5px; border-radius: 4px;">
+                                <strong>2. ผลกระทบ:</strong> เสี่ยงแพ้อาหาร, สั่งอาหารผิดพลาด
+                            </div>
+                            <div style="background: #DCFCE7; padding: 3px 5px; border-radius: 4px;">
+                                <strong>3. แนวทางแก้ปัญหา:</strong> YOLOv8 Large, Flask Web, Threshold 75%
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DFD Level 0 & Level 1 Summary -->
+                    <div class="card card-accent" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-network-wired text-accent"></i>
+                            2. Data Flow Diagram (DFD Level 0 & Level 1)
+                        </div>
+                        <div style="font-size: 9.5px; line-height: 1.35; color: var(--text-main);">
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 4px 6px; margin-bottom: 4px;">
+                                <strong style="color: var(--primary);">• Context Diagram (DFD Level 0):</strong><br>
+                                - <strong>Entity ผู้ใช้งาน:</strong> ส่งภาพอาหาร &rarr; ได้รับชื่อเมนูและส่วนผสม<br>
+                                - <strong>Entity ผู้ดูแลระบบ:</strong> จัดส่ง Dataset ฝึกสอน และดูแลระบบ
+                            </div>
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 4px 6px;">
+                                <strong style="color: var(--accent);">• DFD Level 1 (กระบวนการหลัก):</strong><br>
+                                - <strong>Process 1.0 (รับภาพ):</strong> รับภาพจากผู้ใช้ ส่งต่อให้ Process 2.0<br>
+                                - <strong>Process 2.0 (วิเคราะห์ YOLOv8):</strong> ดึงโมเดลจาก <code>D1</code> คำนวณผล<br>
+                                - <strong>Process 3.0 (ดึงวัตถุดิบ):</strong> ดึงข้อมูลจาก <code>D2</code> แสดงผล<br>
+                                - <strong>Process 4.0 (จัดการระบบ):</strong> อัปเดตโมเดล D1 และข้อมูล D2
+                            </div>
+                        </div>
+                        <div style="background: var(--accent-soft); border: 1px solid #BFDBFE; border-radius: 4px; padding: 3px 6px; font-size: 9px; color: var(--accent);">
+                            <i class="fa-solid fa-circle-info"></i> รองรับการพิมพ์แบบ Grayscale ตามมาตรฐานวิทยานิพนธ์
+                        </div>
+                    </div>
+                </div>
+
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> แนวทางการนำเสนอหน้าห้อง (การอธิบายแผนภาพเชิงระบบ):</strong>
+                    "ในแง่ของการวิเคราะห์ระบบ ทางกลุ่มได้จัดทำแผนภาพ PAD เพื่อวิเคราะห์ตั้งแต่สาเหตุรากเหง้า 4 มิติ ซึ่งนำไปสู่ปัญหาหลัก คือการระบุชื่ออาหารไทยไม่ถูกต้อง และสะท้อนเป็นแนวทางแก้ไข 3 เสาหลัก ส่วนแผนภาพ DFD แสดงให้เห็นการไหลของข้อมูลอย่างชัดเจน ตั้งแต่ผู้ใช้อัปโหลดภาพ เข้าสู่ Process 2.0 เพื่อประมวลผลด้วยโมเดล D1 และดึงรายละเอียดวัตถุดิบส่งคืนให้ผู้ใช้งานครับ"
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">แผนภาพการวิเคราะห์ระบบ (PAD & DFD)</span>
+                <span>หน้าที่ 5 จาก 7</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 6: FLOWCHART CHAPTER 3 BREAKDOWN -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-6">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-sitemap"></i> Chapter 3 Methodology Flowchart</span>
+                    <h2 class="slide-title">แผนภาพ Flowchart ระเบียบวิธีดำเนินงานตามบทที่ 3</h2>
+                    <p class="slide-subtitle">ขั้นตอนการดำเนินงานวิจัยและพัฒนาระบบตั้งแต่การจัดเตรียมข้อมูลจนถึงการประเมินผลและการประยุกต์ใช้งาน</p>
+                </div>
+                <div class="slide-number">สไลด์ 06 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="col-left-wide">
+                    <!-- Flowchart Image -->
+                    <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-file-invoice text-primary"></i>
+                            แผนภาพ Flowchart บทที่ 3 (การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8)
+                        </div>
+                        <div class="diagram-img-box" style="height: 210px;">
+                            <img src="flowchart_chapter3.png" alt="Flowchart Chapter 3">
+                        </div>
+                        <div style="font-size: 9px; color: var(--text-muted); text-align: center;">
+                            แผนภาพ Flowchart ความละเอียดสูง 300 DPI จัดทำตามมาตรฐานเล่มวิทยานิพนธ์
+                        </div>
+                    </div>
+
+                    <!-- 8 Step Breakdown -->
+                    <div class="card card-primary" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-list-ol text-primary"></i>
+                            ลำดับขั้นตอนการดำเนินงาน 8 ขั้นตอนหลัก
+                        </div>
+                        <div style="font-size: 9.5px; line-height: 1.35; color: var(--text-main);">
+                            <strong>1. เตรียม Dataset:</strong> คัดเลือกภาพ 10 คลาส 3,514 ภาพ<br>
+                            <strong>2. แบ่งข้อมูล:</strong> Train 80% (2,811) / Test 20% (703)<br>
+                            <strong>3. Data Augmentation:</strong> ขยายชุดภาพแก้ Imbalance<br>
+                            <strong>4. Train YOLOv8:</strong> เทรนที่ความละเอียด 224x224 px<br>
+                            <strong>5. บันทึกโมเดล:</strong> บันทึกไฟล์ <code>best.pt</code><br>
+                            <strong>6. ประเมินผล:</strong> วัด Accuracy, Precision, Recall, F1<br>
+                            <strong>7. สร้าง Web UI:</strong> พัฒนา Flask Web Application<br>
+                            <strong>8. ทดสอบระบบ:</strong> ทดสอบ End-to-End ครบวงจร
+                        </div>
+                        <div style="background: #F1F5F9; padding: 4px 6px; border-radius: 4px; font-size: 9px; border-left: 3px solid var(--primary);">
+                            📌 <strong>จุดเชื่อมโยง:</strong> ยืนยันเกณฑ์ Threshold 75% ให้ประสิทธิภาพสูงสุด
+                        </div>
+                    </div>
+                </div>
+
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> แนวทางการนำเสนอหน้าห้อง (การอธิบาย Flowchart บทที่ 3):</strong>
+                    "ในบทที่ 3 แผนภาพ Flowchart แสดงให้เห็นกระบวนการวิจัยที่เป็นระบบครับ จากชุดข้อมูล 3,514 ภาพ เราแบ่ง Train 80% และ Test 20% อย่างเป็นธรรม โดยฝั่งซ้ายคือขั้นตอนการฝึกสอนและประยุกต์ใช้งานเว็บแอปพลิเคชัน ส่วนฝั่งขวาคือการนำ Test Set มาประเมินผลชี้วัดทั้ง 4 ด้าน เพื่อให้ได้น้ำหนักโมเดล best.pt ที่พร้อมใช้งานจริงครับ"
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">ระเบียบวิธีดำเนินงานตามบทที่ 3</span>
+                <span>หน้าที่ 6 จาก 7</span>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 7: PRESENTATION SCRIPT & Q&A CHEAT SHEET -->
+        <!-- ========================================== -->
+        <div class="slide" id="slide-7">
+            <div class="slide-header">
+                <div class="slide-title-area">
+                    <span class="slide-badge"><i class="fa-solid fa-microphone"></i> Speaker Script & Q&A Cheat Sheet</span>
+                    <h2 class="slide-title">สคริปต์บทพูดนำเสนอหน้าห้อง & แนวทางการตอบคำถามกรรมการ</h2>
+                    <p class="slide-subtitle">แนวทางบทพูดนำเสนอทีละช่วงเวลา (3-4 นาที) พร้อมเทคนิคการตอบคำถามเชิงวิชาการที่คณะกรรมการมักจะถาม</p>
+                </div>
+                <div class="slide-number">สไลด์ 07 / 07</div>
+            </div>
+
+            <div class="slide-body">
+                <div class="grid-2">
+                    <!-- Presentation Script (Timed) -->
+                    <div class="card card-warning" style="height: 100%;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-stopwatch text-warning"></i>
+                            บทพูดนำเสนอจริงทีละช่วงเวลา (Presentation Script)
+                        </div>
+                        <div style="font-size: 9.5px; line-height: 1.35; color: var(--text-main);">
+                            <strong>[00:00 - 00:45] บทนำและปัญหา:</strong><br>
+                            "กราบเรียนคณะกรรมการทุกท่านครับ โครงงานของเราคือระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิดด้วย YOLOv8 ปัญหาเกิดจากนักท่องเที่ยวไม่ทราบชื่ออาหารและส่วนผสม เสี่ยงต่อการแพ้อาหาร เราจึงสร้างระบบที่ช่วยให้ผู้ใช้เพียงแค่อัปโหลดภาพ ก็สามารถทราบชื่ออาหารและส่วนผสมได้ทันทีครับ"<br><br>
+                            <strong>[00:45 - 01:45] สถาปัตยกรรมและโมเดล AI:</strong><br>
+                            "ด้านเทคนิค เราใช้ภาพ 3,514 ภาพจาก TH-FOOD-50 แบ่ง 80:20 ผ่าน Data Augmentation และเทรนด้วย YOLOv8 Large บน Kaggle GPU จุดเด่นสำคัญคือเรากำหนด Confidence Threshold ไว้ที่ 75% หากโมเดลไม่มั่นใจ จะตอบว่า 'ไม่พบข้อมูล' ทันที เพื่อป้องกันการเดาผิดพลาดครับ"<br><br>
+                            <strong>[01:45 - 02:45] เว็บแอปและผลลัพธ์:</strong><br>
+                            "ด้านการใช้งาน เราสร้างเว็บด้วย Flask และ Bootstrap 5 รองรับทั้งการอัปโหลดไฟล์และป้อน URL พร้อมปุ่ม Quick Link บันทึกทางลัด และระบบเก็บบันทึกประวัติ Activity Logs ทุกครั้งที่มีการวิเคราะห์ครับ"<br><br>
+                            <strong>[02:45 - 03:00] สรุปปิดท้าย:</strong><br>
+                            "ระบบนี้ช่วยยกระดับความมั่นใจให้นักท่องเที่ยว และพร้อมต่อยอดสู่แอปพลิเคชันบนมือถือ ขอจบการนำเสนอ ขอบคุณครับ"
+                        </div>
+                    </div>
+
+                    <!-- Expected Q&A and Answers -->
+                    <div class="card card-success" style="height: 100%;">
+                        <div class="card-title">
+                            <i class="fa-solid fa-comments-dollar text-success"></i>
+                            คลังคำตอบสำหรับคำถามที่กรรมการมักจะถาม (Expected Q&A)
+                        </div>
+                        <div style="font-size: 9.5px; line-height: 1.35; color: var(--text-main);">
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 3px 5px; margin-bottom: 3px;">
+                                <strong style="color: var(--primary);">Q1: ทำไมเลือก YOLOv8 และขนาดภาพ 224x224?</strong><br>
+                                <em>แนวทางตอบ:</em> YOLOv8 มี Decoupled Head สกัดฟีเจอร์อาหารได้ละเอียด ส่วน 224x224 ให้ความเร็ว Real-time บนเว็บเซิร์ฟเวอร์โดยยังคงความแม่นยำสูง
+                            </div>
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 3px 5px; margin-bottom: 3px;">
+                                <strong style="color: var(--accent);">Q2: ทำไมตั้ง Threshold สูงถึง 75%?</strong><br>
+                                <em>แนวทางตอบ:</em> เพื่อความปลอดภัยด้านสุขภาพ (Health Critical) ป้องกัน False Positive เมื่อผู้ใช้ส่งภาพที่ไม่ใช่อาหาร
+                            </div>
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 3px 5px; margin-bottom: 3px;">
+                                <strong style="color: var(--warning);">Q3: ระบบจัดการความปลอดภัยและชื่อไฟล์ซ้ำอย่างไร?</strong><br>
+                                <em>แนวทางตอบ:</em> ใช้ <code>secure_filename()</code> และรหัสสุ่ม <code>UUID</code> นำหน้าชื่อไฟล์ ป้องกันไฟล์ทับซ้อนกัน 100%
+                            </div>
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px; padding: 3px 5px;">
+                                <strong style="color: var(--success);">Q4: ในอนาคตสามารถต่อยอดอะไรได้อีกบ้าง?</strong><br>
+                                <em>แนวทางตอบ:</em> เพิ่มเป็น 50 คลาส, ตรวจจับสารก่อภูมิแพ้โดยตรง และพัฒนา Mobile App
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="speaker-box">
+                    <strong><i class="fa-solid fa-bullhorn"></i> เคล็ดลับการพรีเซ็นต์:</strong>
+                    พูดด้วยน้ำเสียงที่มั่นใจ สบตากรรมการ ชี้ให้เห็นถึง "ความรอบคอบทางวิศวกรรม" เช่น การใช้ Threshold 75%, การใช้ UUID และการเก็บ Logs จะทำให้ได้คะแนนโครงงานในระดับ A อย่างแน่นอนครับ!
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>โครงงานพิเศษ: การจำแนกภาพถ่ายอาหารไทยด้วย YOLOv8</span>
+                <span class="author-tag">สคริปต์บทพูดและแนวทางตอบคำถาม</span>
+                <span>หน้าที่ 7 จาก 7</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

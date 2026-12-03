@@ -1,0 +1,35 @@
+# ==============================================================================
+# .gitignore - ThaiFoodCare (YOLOv8 Thai Food Recognition & Allergy Alert)
+# ==============================================================================
+
+# Huge dataset & training runs (local only)
+01_ชุดข้อมูลและโมเดล_AI/Dataset/
+01_ชุดข้อมูลและโมเดล_AI/runs/
+
+# Legacy archive & old model weights
+_OLD/
+
+# Python virtual environments & bytecode cache
+.venv/
+venv/
+env/
+ENV/
+ระบบงาน/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Temporary uploaded & predicted images in Flask app
+ระบบงาน/static/uploads/*
+!ระบบงาน/static/uploads/.gitkeep
+ระบบงาน/static/results/*
+!ระบบงาน/static/results/.gitkeep
+
+# Logs, OS & IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

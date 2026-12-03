@@ -1,0 +1,29 @@
+name: PR Python Syntax Check
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax (py_compile)
+        run: |
+          python -m py_compile \
+            "ระบบงาน/app.py" \
+            "ระบบงาน/food_data.py" \
+            "01_ชุดข้อมูลและโมเดล_AI/create_balanced_dataset.py" \
+            "02_เอกสารรายงานเล่ม/create_chapter2_docx.py" \
+            "03_แผนภาพระบบ_Diagrams/generate_drawio.py" \
+            "03_แผนภาพระบบ_Diagrams/generate_flowchart.py" \
+            "03_แผนภาพระบบ_Diagrams/generate_pad.py" \
+            "04_สไลด์และบทพูดนำเสนอ/build_presentation_pdf.py"

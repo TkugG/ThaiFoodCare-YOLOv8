@@ -1,0 +1,16 @@
+# เว็บเฟรมเวิร์กหลัก
+Flask>=3.0.0
+Werkzeug>=3.0.0
+
+# ระบบปัญญาประดิษฐ์ YOLOv8 สำหรับจำแนกอาหารไทย
+ultralytics>=8.0.0
+
+# OpenCV แบบ Headless สำหรับประมวลผลภาพบน Docker Container (ไม่ต้องพึ่งพา X11 / GUI libraries)
+opencv-python-headless>=4.8.0
+
+# Production WSGI Server สำหรับเซิร์ฟเวอร์บน Cloud (Railway, Render, VPS)
+gunicorn>=21.2.0
+
+# ไลบรารีจัดการรูปภาพและการส่ง HTTP Request
+Pillow>=10.0.0
+requests>=2.31.0

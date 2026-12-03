@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Flow Diagram - Thai Food Classification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { 
+            font-family: 'Kanit', sans-serif; 
+            padding: 20px; 
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .diagram-container { 
+            text-align: center; 
+            margin-bottom: 50px; 
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { padding: 0; margin: 0; }
+            .diagram-container { page-break-inside: avoid; margin-bottom: 30px; }
+        }
+        .btn-print {
+            padding: 12px 24px; 
+            font-size: 16px; 
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer; 
+            background-color: #0d6efd; 
+            color: white; 
+            border: none; 
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="text-align: center; margin: 30px 0; padding: 20px; background-color: #f8f9fa; border-radius: 10px;">
+        <h3 style="margin-top: 0;">ดาวน์โหลดเป็น PDF</h3>
+        <button class="btn-print" onclick="window.print()">
+            🖨️ คลิกที่นี่เพื่อบันทึกเป็น PDF (Save as PDF)
+        </button>
+        <p style="color: #666; font-size: 14px; margin-top: 15px;">
+            <strong>คำแนะนำ:</strong> เมื่อกดปุ่มแล้ว ให้เปลี่ยนช่อง <b>Destination (ปลายทาง)</b> เป็น <b>"Save as PDF" (บันทึกเป็น PDF)</b> แล้วกด Save ได้เลยครับ
+        </p>
+    </div>
+
+    <div class="diagram-container">
+        <h2>1. Context Diagram (DFD Level 0)</h2>
+        <div class="mermaid">
+            graph LR
+                User([นักท่องเที่ยวต่างชาติ / ผู้ใช้งาน])
+                Admin([ผู้ดูแลระบบ])
+                
+                System((0<br>ระบบจำแนกภาพ<br>อาหารไทย))
+                
+                User -- ภาพถ่ายอาหารไทย --> System
+                System -- ชื่อเมนูอาหารและข้อมูลส่วนผสม --> User
+                
+                Admin -- ข้อมูลรูปภาพอาหารไทยสำหรับเทรนโมเดล --> System
+                Admin -- ข้อมูลส่วนผสมอาหาร --> System
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>2. Data Flow Diagram (Level 1)</h2>
+        <div class="mermaid">
+            graph TD
+                User([นักท่องเที่ยวต่างชาติ / ผู้ใช้งาน])
+                Admin([ผู้ดูแลระบบ])
+                
+                P1((1.0<br>รับภาพอาหาร))
+                P2((2.0<br>ประมวลผลและจำแนก<br>ด้วย YOLOv8))
+                P3((3.0<br>ดึงข้อมูล<br>ส่วนผสมอาหาร))
+                P4((4.0<br>จัดการข้อมูล<br>ระบบ))
+                
+                D1[(D1: โมเดลและฐานข้อมูลภาพอาหาร 10 ชนิด)]
+                D2[(D2: ฐานข้อมูลส่วนผสมอาหาร)]
+                
+                User -- อัปโหลดรูปภาพอาหาร --> P1
+                P1 -- ข้อมูลรูปภาพ --> P2
+                
+                P2 -- เรียกใช้โมเดลวิเคราะห์ --> D1
+                P2 -- ผลลัพธ์การจำแนก (1 ใน 10 เมนู) --> P3
+                
+                P3 -- ค้นหาข้อมูลตามชื่อเมนู --> D2
+                D2 -- รายละเอียดส่วนผสม --> P3
+                P3 -- แสดงผลชื่ออาหารและส่วนผสม --> User
+                
+                Admin -- รวบรวมและเตรียมข้อมูล --> P4
+                P4 -- อัปเดต Model ภาพอาหาร --> D1
+                P4 -- จัดการข้อมูลส่วนผสม --> D2
+        </div>
+    </div>
+</body>
+</html>

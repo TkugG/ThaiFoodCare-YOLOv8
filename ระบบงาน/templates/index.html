@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThaiFoodCare - Thai Food Recognition & Allergy Intelligence | YOLOv8</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts: Inter, Prompt & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #818cf8;
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%);
+            --accent-warm: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+            --card-shadow-hover: 0 16px 30px -10px rgba(15, 23, 42, 0.08);
+            --card-radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.06) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(249, 115, 22, 0.03) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* NAVBAR                                                                     */
+        /* -------------------------------------------------------------------------- */
+        .glass-navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.03);
+        }
+        .navbar-brand-badge {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+        .nav-action-btn {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+        .nav-action-btn:hover {
+            border-color: #6366f1;
+            color: #4f46e5;
+            background: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* HERO SECTION                                                               */
+        /* -------------------------------------------------------------------------- */
+        .hero-section {
+            padding: 32px 0 20px 0;
+            text-align: center;
+        }
+        .hero-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 16px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4338ca;
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.06);
+            margin-bottom: 14px;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 16px auto;
+            line-height: 1.55;
+        }
+        .hero-stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .hero-stat-pill {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* BALANCED PREMIUM CARDS                                                     */
+        /* -------------------------------------------------------------------------- */
+        .premium-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            transition: all 0.25s ease;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .premium-card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+        .card-header-clean {
+            background: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-title-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Upload Equal 50/50 Switcher with Smooth Hover */
+        .upload-switcher {
+            display: flex;
+            width: 100%;
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 5px;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .upload-switcher .switch-btn {
+            flex: 1 1 50%;
+            width: 50%;
+            text-align: center;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+            background: transparent;
+            border: 1.5px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            user-select: none;
+        }
+        .upload-switcher .switch-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+        .upload-switcher .switch-btn.active {
+            background: #ffffff;
+            color: #4338ca;
+            border-color: #cbd5e1;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            transform: translateY(0);
+        }
+        .upload-switcher .switch-btn.active:hover {
+            background: #ffffff;
+            border-color: #818cf8;
+            transform: translateY(-1px);
+        }
+
+        /* Dropzone */
+        .dropzone-container {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 38px 20px;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .dropzone-container:hover, .dropzone-container.dragover {
+            border-color: #6366f1;
+            background: #eff6ff;
+        }
+        .dropzone-icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #eef2ff;
+            color: #4f46e5;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+        .dropzone-container:hover .dropzone-icon-circle {
+            transform: scale(1.08);
+            background: #e0e7ff;
+        }
+        .file-preview-card {
+            display: none;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            align-items: center;
+            gap: 12px;
+        }
+        .preview-thumb {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-predict {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-predict:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+            color: #ffffff;
+        }
+
+        /* 10 Dishes Pills */
+        .dish-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.18s ease;
+            margin: 3px;
+        }
+        .dish-chip:hover {
+            border-color: #f97316;
+            background-color: #fff7ed;
+            color: #c2410c;
+            transform: translateY(-1px);
+        }
+
+        /* Activity Logs */
+        .log-container {
+            max-height: 250px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+        }
+        .log-item {
+            border-bottom: 1px solid #f1f5f9;
+            padding: 8px 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .log-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Result Images */
+        .result-image-box {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0f172a;
+            border: 1px solid #e2e8f0;
+        }
+        .result-image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+        .result-image-box:hover img {
+            transform: scale(1.02);
+        }
+        .image-tag-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Detected Hero Box */
+        .detected-hero-box {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .conf-match-badge {
+            background: var(--success-gradient);
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Allergy Chips */
+        .allergy-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            color: #334155;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+            margin: 2px;
+        }
+        .allergy-chip:hover {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+        }
+        .allergy-chip.active {
+            background-color: #fef2f2;
+            border-color: #f87171;
+            color: #b91c1c;
+            font-weight: 600;
+        }
+        .allergy-chip.active .chip-icon {
+            color: #ef4444;
+        }
+        .allergy-chip.active .chip-en {
+            color: #991b1b;
+        }
+        .allergy-chip .chip-check {
+            display: none;
+            font-size: 0.72rem;
+            color: #ef4444;
+        }
+        .allergy-chip.active .chip-check {
+            display: inline-block;
+        }
+
+        /* Ingredient Badges */
+        .ing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            color: #1e293b;
+            margin: 2px;
+            transition: all 0.15s ease;
+        }
+        .ing-badge.ing-danger {
+            background-color: #fff1f2;
+            border-color: #f87171;
+            color: #991b1b;
+            font-weight: 600;
+        }
+        .ing-badge.ing-danger .ing-en {
+            color: #b91c1c;
+        }
+
+        #loading {
+            display: none;
+        }
+
+        #result-section {
+            display: none;
+            scroll-margin-top: 80px;
+        }
+
+        .page-footer {
+            margin-top: auto;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 20px 0;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================================== -->
+<!-- 1. NAVBAR                                                                      -->
+<!-- ============================================================================== -->
+<nav class="navbar navbar-expand-lg glass-navbar py-2">
+    <div class="container px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary text-white shadow-sm" style="width: 36px; height: 36px; background: var(--primary-gradient) !important;">
+                <i class="fa-solid fa-bowl-food fs-6"></i>
+            </div>
+            <div>
+                <span class="fw-bold fs-5 text-dark" style="letter-spacing: -0.3px;">ThaiFoodCare</span>
+                <span class="navbar-brand-badge ms-1">YOLOv8</span>
+            </div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+            <!-- Documentation Dropdown -->
+            <div class="dropdown">
+                <button class="nav-action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-diagram-project text-primary"></i>
+                    <span>แผนภาพ & เอกสารระบบ</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2" style="min-width: 250px;">
+                    <li><h6 class="dropdown-header small text-muted"><i class="fa-solid fa-eye me-1"></i> ดูแผนภาพระบบ (Interactive View)</h6></li>
+                    <li><a class="dropdown-item py-2 rounded-3 text-primary fw-medium" href="/slides" target="_blank"><i class="fa-solid fa-chalkboard-user me-2"></i>สไลด์นำเสนอหน้าห้อง (พร้อมบทพูด)</a></li>
+                    <li><a class="dropdown-item py-2 rounded-3" href="/flowchart" target="_blank"><i class="fa-solid fa-network-wired me-2 text-info"></i>Flowchart (บทที่ 3)</a></li>
+                    <li><a class="dropdown-item py-2 rounded-3" href="/pad" target="_blank"><i class="fa-solid fa-sitemap me-2 text-primary"></i>แผนภาพ PAD</a></li>
+                    <li><a class="dropdown-item py-2 rounded-3" href="/dfd" target="_blank"><i class="fa-solid fa-arrows-split-up-and-left me-2 text-success"></i>แผนภาพ DFD</a></li>
+                    <li><a class="dropdown-item py-2 rounded-3" href="/presentation" target="_blank"><i class="fa-solid fa-file-powerpoint me-2 text-warning"></i>สไลด์สรุปการทำงาน</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><h6 class="dropdown-header small text-muted"><i class="fa-solid fa-download me-1"></i> ดาวน์โหลดไฟล์ (Download PDF)</h6></li>
+                    <li><a class="dropdown-item py-1 small fw-medium text-primary" href="/download/slides" download><i class="fa-solid fa-file-pdf me-2 text-danger"></i>สไลด์นำเสนอพร้อมรูปภาพ (PDF)</a></li>
+                    <li><a class="dropdown-item py-1 small" href="/download/presentation" download><i class="fa-solid fa-file-pdf me-2 text-danger"></i>PDF สรุปสถาปัตยกรรมระบบ</a></li>
+                    <li><a class="dropdown-item py-1 small" href="/download/flowchart/png" download><i class="fa-solid fa-file-image me-2 text-success"></i>Flowchart (PNG)</a></li>
+                    <li><a class="dropdown-item py-1 small" href="/download/pad/png" download><i class="fa-solid fa-file-image me-2 text-success"></i>PAD Diagram (PNG)</a></li>
+                </ul>
+            </div>
+
+            <!-- Allergen Catalog Modal Button -->
+            <button type="button" class="nav-action-btn text-danger border-danger-subtle" data-bs-toggle="modal" data-bs-target="#allergenModal">
+                <i class="fa-solid fa-book-medical"></i>
+                <span>สารานุกรม 10 เมนู</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================================== -->
+<!-- 2. HERO HEADER                                                                 -->
+<!-- ============================================================================== -->
+<header class="hero-section">
+    <div class="container">
+        <div class="hero-badge-pill">
+            <span class="pulse-dot"></span>
+            <span><i class="fa-solid fa-microchip me-1 text-primary"></i> Ultralytics YOLOv8 • Thai Food Recognition & Allergy Intelligence</span>
+        </div>
+        <h1 class="hero-title"><i class="fa-solid fa-utensils text-primary me-2"></i>ThaiFoodCare: ระบบวิเคราะห์อาหารไทย</h1>
+        <p class="hero-subtitle">
+            จำแนกประเภทอาหารไทยอัตโนมัติด้วย Deep Learning พร้อมระบบคัดกรองวัตถุดิบและแจ้งเตือนสารก่อภูมิแพ้แบบเรียลไทม์
+        </p>
+        <div class="hero-stats-row">
+            <div class="hero-stat-pill"><i class="fa-solid fa-bowl-rice text-warning"></i> 10 เมนูอาหารไทยยอดนิยม</div>
+            <div class="hero-stat-pill"><i class="fa-solid fa-bolt text-warning"></i> ประมวลผลรวดเร็วระดับมิลลิวินาที</div>
+            <div class="hero-stat-pill"><i class="fa-solid fa-shield-virus text-danger"></i> คัดกรองการแพ้อาหาร 20+ วัตถุดิบ</div>
+        </div>
+    </div>
+</header>
+
+<!-- ============================================================================== -->
+<!-- 3. RESULT WORKSPACE: SINGLE CARD SPLIT LEFT & RIGHT (ผลลัพธ์คอลัมน์เดียวกัน ซ้าย-ขวา) -->
+<!-- ============================================================================== -->
+<section class="container mb-4" id="result-section">
+    <div class="premium-card border-2">
+        <div class="card-header-clean py-2 px-3" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+            <div class="card-title-text" id="result-header-text">
+                <i class="fa-solid fa-square-poll-vertical text-primary"></i>
+                <span class="fw-bold">ผลการวิเคราะห์และตรวจสอบความปลอดภัย</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill" id="result-status-pill" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-check me-1"></i> ประมวลผลสำเร็จ
+                </span>
+                <a href="#allergy-settings-section" class="btn btn-sm btn-outline-primary py-1 px-3 rounded-pill" style="font-size: 0.78rem;">
+                    <i class="fa-solid fa-sliders me-1"></i> ปรับเปลี่ยนการแพ้อาหาร
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-3 p-md-4">
+            <!-- Warning banner if < 70% -->
+            <div id="notifier-banner" class="alert alert-warning d-none align-items-center mb-3 rounded-3 border-2 p-3" role="alert">
+                <div class="me-3 fs-3 text-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <div class="fw-bold text-dark" id="notifier-title">ไม่พบข้อมูลอาหารที่ชัดเจน</div>
+                    <small class="text-muted" id="notifier-desc">ค่าความมั่นใจต่ำกว่าเกณฑ์ 70%</small>
+                </div>
+            </div>
+
+            <!-- Single row with Left (col-lg-5) & Right (col-lg-7) -->
+            <div class="row g-4 align-items-start">
+                <!-- ================= LEFT COLUMN ================= -->
+                <!-- รูปภาพต้นฉบับรูปเดียว + การแจ้งเตือนความปลอดภัยด้านล่างรูป -->
+                <div class="col-lg-5 d-flex flex-column gap-3">
+                    <!-- รูปภาพต้นฉบับ (เหลือแค่รูปเดียว คมชัด สวยงาม) -->
+                    <div class="result-image-box shadow-sm" style="max-height: 380px; overflow: hidden; background: #f8fafc; border: 1.5px solid #e2e8f0;">
+                        <img id="res-original" src="" alt="รูปต้นฉบับ" onclick="openLightbox(this.src, 'รูปต้นฉบับ')" style="width: 100%; height: auto; max-height: 380px; object-fit: contain; display: block;">
+                        <span class="image-tag-overlay"><i class="fa-solid fa-camera me-1"></i>รูปต้นฉบับ</span>
+                    </div>
+
+                    <!-- Dynamic Alert Banner (Safety Verdict) -->
+                    <div id="allergy-alert-container">
+                        <!-- Dynamic Alert Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- ================= RIGHT COLUMN ================= -->
+                <!-- รายละเอียดอาหารที่ตรวจพบ + ค่าความน่าจะเป็น + ส่วนผสมในจาน -->
+                <div class="col-lg-7 d-flex flex-column gap-3">
+                    <!-- Detected Dish Hero Box -->
+                    <div class="detected-hero-box mb-0" id="food-title-box">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
+                            <div>
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0 rounded-pill small">
+                                    <i class="fa-solid fa-medal me-1"></i> เมนูอันดับ 1
+                                </span>
+                                <h4 class="fw-bold text-dark mb-0 d-inline-block align-middle ms-1" id="food-title-th">-</h4>
+                                <span class="text-muted ms-1 small" id="food-title-en">-</span>
+                            </div>
+                            <div>
+                                <span class="conf-match-badge" id="food-conf-badge">
+                                    <i class="fa-solid fa-circle-check"></i> ความมั่นใจ 100%
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small mb-1" id="food-desc-th"></p>
+                        <p class="text-muted small fst-italic mb-0" id="food-desc-en" style="font-size: 0.78rem;"></p>
+                    </div>
+
+                    <!-- Prediction Probabilities -->
+                    <div class="p-3 bg-white border rounded-3" id="prediction-ranking-box">
+                        <div class="small fw-bold text-secondary mb-2 d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-chart-column me-1 text-primary"></i> ค่าความน่าจะเป็น (Prediction Probabilities):</span>
+                            <span class="badge bg-light text-muted border" style="font-size: 0.7rem;">Softmax</span>
+                        </div>
+                        <ul id="res-predictions" class="list-group list-group-flush rounded-2"></ul>
+                    </div>
+
+                    <!-- Ingredients In This Dish -->
+                    <div id="ingredients-section" class="p-3 bg-white border rounded-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold text-dark mb-0 small">
+                                <i class="fa-solid fa-kitchen-set me-1 text-primary"></i> ส่วนผสมในเมนูนี้ (Ingredients):
+                            </h6>
+                            <span class="badge bg-light text-secondary border rounded-pill px-2 py-0" id="ingredients-count-badge">0 ส่วนผสม</span>
+                        </div>
+                        
+                        <!-- Visual Pill Badges -->
+                        <div id="ingredients-chips-container" class="d-flex flex-wrap py-1">
+                            <!-- Injected via JS -->
+                        </div>
+
+                        <!-- Detailed Table Toggle -->
+                        <div class="mt-3 pt-2 border-top">
+                            <div class="text-end">
+                                <button class="btn btn-sm btn-link text-decoration-none text-muted p-0" type="button" data-bs-toggle="collapse" data-bs-target="#tableCollapse" aria-expanded="false" style="font-size: 0.8rem;">
+                                    <i class="fa-solid fa-table-list me-1"></i>ดูตารางวัตถุดิบละเอียด ▾
+                                </button>
+                            </div>
+                            <div class="collapse mt-2" id="tableCollapse">
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-hover align-middle border mb-0" style="font-size: 0.82rem;">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 8%;">#</th>
+                                                <th style="width: 44%;">วัตถุดิบ (ไทย)</th>
+                                                <th style="width: 33%;">Ingredient (EN)</th>
+                                                <th style="width: 15%;">สถานะ</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ingredients-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================================== -->
+<!-- 4. UPLOAD WORKSPACE: FULL WIDTH WITH 50/50 SWITCHER & HOVER                   -->
+<!-- ============================================================================== -->
+<main class="container mb-4">
+    <div class="premium-card w-100 mb-0">
+        <div class="card-header-clean py-3 px-4">
+            <div class="card-title-text">
+                <i class="fa-solid fa-cloud-arrow-up text-primary"></i>
+                <span class="fs-6 fw-bold">นำเข้ารูปภาพอาหาร (Select Image)</span>
+            </div>
+            <span class="badge bg-light text-secondary border px-3 py-1 rounded-pill" style="font-size: 0.78rem;">
+                <i class="fa-solid fa-image me-1"></i> รองรับไฟล์ภาพในเครื่อง & ลิงก์ URL
+            </span>
+        </div>
+        <div class="card-body p-4">
+            <!-- 50/50 Equal-Width Switcher with Smooth Hover -->
+            <div class="upload-switcher mb-3" role="tablist">
+                <button class="switch-btn active" id="tab-upload" data-bs-toggle="pill" data-bs-target="#pills-upload" type="button" role="tab">
+                    <i class="fa-solid fa-laptop me-2"></i>อัปโหลดภาพ (ไฟล์ในเครื่อง)
+                </button>
+                <button class="switch-btn" id="tab-url" data-bs-toggle="pill" data-bs-target="#pills-url" type="button" role="tab">
+                    <i class="fa-solid fa-link me-2"></i>ลิงก์รูปภาพ (Image URL)
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <!-- TAB 1: Local File -->
+                <div class="tab-pane fade show active" id="pills-upload" role="tabpanel">
+                    <form id="uploadForm">
+                        <input type="hidden" name="method" value="upload">
+                        <input type="file" id="imageFile" name="file" accept="image/*" class="d-none" onchange="handleFileSelect(this)">
+                        
+                        <div class="dropzone-container" id="dropzone" onclick="document.getElementById('imageFile').click()">
+                            <div class="dropzone-icon-circle">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <div class="fw-bold fs-5 text-dark mb-1">ลากและวางรูปภาพที่นี่ หรือ คลิกเพื่อเลือกไฟล์รูปภาพ</div>
+                            <div class="text-muted small">รองรับไฟล์ JPG, PNG, WEBP (ขนาดไฟล์สูงสุด 10MB)</div>
+                        </div>
+
+                        <!-- Selected File Preview Card -->
+                        <div class="file-preview-card" id="filePreviewCard">
+                            <img src="" id="fileThumbPreview" class="preview-thumb" alt="Preview">
+                            <div class="flex-grow-1 overflow-hidden">
+                                <div class="fw-bold text-dark text-truncate small" id="fileNamePreview">-</div>
+                                <div class="d-flex align-items-center gap-2 mt-1">
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2" style="font-size: 0.7rem;"><i class="fa-solid fa-circle-check me-1"></i>พร้อมวิเคราะห์</span>
+                                    <span class="text-muted" style="font-size: 0.74rem;" id="fileSizePreview">-</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-light border text-danger rounded-pill px-3 py-1 small" onclick="clearSelectedFile(event)" title="ยกเลิกรูปภาพ">
+                                <i class="fa-solid fa-trash-can me-1"></i>ยกเลิก
+                            </button>
+                        </div>
+
+                        <button type="submit" class="btn btn-predict w-100 mt-3 py-3">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>วิเคราะห์รูปภาพอาหาร & ตรวจสอบการแพ้</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAB 2: Image URL -->
+                <div class="tab-pane fade" id="pills-url" role="tabpanel">
+                    <form id="urlForm">
+                        <input type="hidden" name="method" value="url">
+                        <div class="mb-3">
+                            <label for="imageUrl" class="form-label small fw-bold text-secondary"><i class="fa-solid fa-globe me-1"></i>ที่อยู่รูปภาพ (Image URL)</label>
+                            <input type="url" class="form-control" id="imageUrl" name="url" placeholder="https://example.com/food.jpg" required oninput="previewUrlImage(this.value)">
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="small fw-semibold text-secondary mb-2">
+                                <i class="fa-solid fa-bolt me-1 text-warning"></i>ตัวอย่างรูปภาพด่วน (คลิกเพื่อทดสอบทันที):
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for link in quick_links %}
+                                    <span class="badge bg-light text-dark border p-2 cursor-pointer" onclick="useQuickLink('{{ link.url }}')" style="cursor: pointer; font-size: 0.8rem;">
+                                        <i class="fa-solid fa-utensils me-1 text-primary"></i>{{ link.name }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="saveQuickLink" name="save_quick_link">
+                            <label class="form-check-label small text-muted" for="saveQuickLink">
+                                <i class="fa-solid fa-bookmark me-1 text-primary"></i>บันทึกเป็นทางลัด (Save as Quick Link)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-predict w-100 py-3">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>ดาวน์โหลด & วิเคราะห์รูปภาพ</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="text-center py-4" id="loading">
+                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="fw-bold mt-2 text-dark fs-6">กำลังประมวลผลด้วยโมเดล YOLOv8...</div>
+                <div class="text-muted small">ระบบกำลังจำแนกประเภทและตรวจสอบส่วนผสมเพื่อความปลอดภัย</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ============================================================================== -->
+<!-- 5. ALLERGY FILTER & SUPPORTED DISHES: SAME SURFACE, 2 COLUMNS (พื้นเดียวกัน)    -->
+<!-- ============================================================================== -->
+<section class="container mb-4" id="allergy-settings-section">
+    <div class="premium-card w-100">
+        <div class="card-header-clean py-3 px-4">
+            <div class="card-title-text">
+                <i class="fa-solid fa-shield-virus text-danger"></i>
+                <span class="fs-6 fw-bold">คัดกรองสารก่อภูมิแพ้ & รายการอาหารที่รองรับ</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-secondary rounded-pill px-3 py-1" id="selected-allergy-counter" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-list-check me-1"></i>เลือก: 0 รายการ
+                </span>
+                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-3 rounded-pill" onclick="clearAllAllergens()" style="font-size: 0.76rem;">
+                    <i class="fa-solid fa-rotate-left me-1"></i>ล้างการเลือก
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#allergenModal" style="font-size: 0.76rem;">
+                    <i class="fa-solid fa-book-open me-1"></i>สารานุกรม 10 เมนู
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4 align-items-stretch">
+                <!-- COLUMN 1 (col-lg-6): แพ้อาหาร (หมวดหมู่แบบกดแล้วมีตัวเลือกขยายออกมา - Accordion) -->
+                <div class="col-lg-6 d-flex flex-column" id="allergy-settings-card">
+                    <div class="p-3 bg-white border rounded-3 h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold text-dark small">
+                                <i class="fa-solid fa-hand-pointer me-1 text-primary"></i> คลิกเลือกวัตถุดิบที่คุณแพ้ (เลือกตามหมวดหมู่ด้านล่าง):
+                            </span>
+                        </div>
+
+                        <!-- Quick Presets with Food Icons -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <button type="button" class="btn btn-sm btn-light border py-1 px-3 rounded-pill small fw-medium" onclick="togglePreset(['shrimp', 'crab', 'squid', 'fish_sauce', 'oyster_sauce'])" style="font-size: 0.78rem;">
+                                <i class="fa-solid fa-shrimp text-danger me-1"></i> อาหารทะเล
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light border py-1 px-3 rounded-pill small fw-medium" onclick="togglePreset(['egg', 'egg_tofu', 'milk', 'coconut_milk'])" style="font-size: 0.78rem;">
+                                <i class="fa-solid fa-egg text-warning me-1"></i> นม & ไข่
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light border py-1 px-3 rounded-pill small fw-medium" onclick="togglePreset(['peanut', 'flour_gluten', 'soy_sauce', 'soybean_paste'])" style="font-size: 0.78rem;">
+                                <i class="fa-solid fa-wheat-awn text-warning me-1"></i> ถั่ว & กลูเตน
+                            </button>
+                        </div>
+
+                        <!-- Accordion for Categories: กดแล้วมีตัวเลือกขยายออกมา -->
+                        <div class="accordion flex-grow-1" id="allergyCategoriesAccordion">
+                            {% for category in allergen_categories %}
+                            <div class="accordion-item mb-2 border rounded-3 overflow-hidden shadow-none">
+                                <h2 class="accordion-header" id="heading-allergy-{{ category.group_id }}">
+                                    <button class="accordion-button py-2 px-3 fw-semibold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-allergy-{{ category.group_id }}" aria-expanded="{% if loop.first %}true{% else %}false{% endif %}" aria-controls="collapse-allergy-{{ category.group_id }}" style="font-size: 0.85rem; background-color: #f8fafc;">
+                                        <span><i class="fa-solid fa-folder-open me-2 text-primary"></i>{{ category.group_name_th }}</span>
+                                    </button>
+                                </h2>
+                                <div id="collapse-allergy-{{ category.group_id }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" aria-labelledby="heading-allergy-{{ category.group_id }}">
+                                    <div class="accordion-body p-3 bg-white">
+                                        <div class="d-flex flex-wrap gap-1">
+                                            {% for item in category.allergens %}
+                                             <div class="allergy-chip" id="chip-{{ item.key }}" onclick="toggleChip('{{ item.key }}')">
+                                                <i class="{{ item.icon }} chip-icon"></i>
+                                                <span class="chip-th">{{ item.name_th }}</span>
+                                                <span class="chip-en">({{ item.name_en }})</span>
+                                                <i class="fa-solid fa-check chip-check"></i>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMN 2 (col-lg-6): อาหารที่รองรับ (10 เมนู) -->
+                <div class="col-lg-6 d-flex flex-column">
+                    <div class="p-3 bg-white border rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="fw-bold text-dark small">
+                                    <i class="fa-solid fa-utensils me-1 text-primary"></i> เมนูอาหารไทยที่รองรับ (Supported Dishes):
+                                </span>
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">10 รายการ</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1">
+                                {% for cls in classes %}
+                                    <div class="dish-chip" onclick="openClassModal('{{ cls }}')">
+                                        <i class="fa-solid fa-bowl-food me-1 text-muted" style="font-size: 0.8rem;"></i>
+                                        <span>{{ cls }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-light border rounded-3 small text-muted">
+                            <i class="fa-solid fa-circle-info me-1 text-primary"></i>
+                            <span>คลิกที่เมนูเพื่อเปิดดูสูตร วัตถุดิบ และสารก่อภูมิแพ้ของแต่ละจานจากสารานุกรมได้ทันที</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================================== -->
+<!-- 6. SYSTEM LOGS: FULL WIDTH AT BOTTOM (กว้างเต็มจอด้านล่างสุด)                     -->
+<!-- ============================================================================== -->
+<section class="container mb-5">
+    <div class="premium-card w-100">
+        <div class="card-header-clean py-3 px-4">
+            <div class="card-title-text">
+                <i class="fa-solid fa-clock-rotate-left text-primary"></i>
+                <span class="fs-6 fw-bold">ประวัติกิจกรรมระบบ (System Activity Logs)</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-light text-secondary border rounded-pill px-3 py-1 small">
+                    <i class="fa-solid fa-list me-1"></i>{{ logs|length }} รายการ
+                </span>
+                <button class="btn btn-sm btn-light border rounded-pill px-3 py-1" onclick="location.reload()" title="รีเฟรชประวัติ">
+                    <i class="fa-solid fa-arrows-rotate me-1"></i>รีเฟรช
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <div class="log-container">
+                {% for log in logs %}
+                    <div class="log-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge {% if log.action == 'Error' or log.action == 'Allergy Warning' %}bg-danger-subtle text-danger border border-danger-subtle{% elif log.action == 'Prediction' %}bg-success-subtle text-success border border-success-subtle{% else %}bg-primary-subtle text-primary border border-primary-subtle{% endif %} rounded-pill px-2 py-0" style="font-size: 0.72rem;">
+                                ● {{ log.action }}
+                            </span>
+                            <span class="text-muted" style="font-size: 0.74rem;"><i class="fa-regular fa-clock me-1"></i>{{ log.timestamp }}</span>
+                        </div>
+                        <div class="text-dark small mt-1 ps-1">{{ log.details }}</div>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4 small">
+                        <i class="fa-solid fa-inbox me-1"></i> ยังไม่มีบันทึกประวัติการใช้งาน
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================================== -->
+<!-- 5. FOOTER                                                                      -->
+<!-- ============================================================================== -->
+<footer class="page-footer">
+    <div class="container text-center">
+        <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
+            <i class="fa-solid fa-bowl-food text-primary"></i>
+            <span class="fw-bold text-dark">ThaiFoodCare • Thai Street Food Recognition & Allergy Intelligence</span>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">YOLOv8</span>
+        </div>
+        <p class="mb-0 text-muted small">
+            โครงงานวิชาหัวข้อพิเศษ (Special Topics in Computer Engineering) • Ultralytics YOLOv8 & Flask
+        </p>
+    </div>
+</footer>
+
+<!-- ============================================================================== -->
+<!-- 6. FOOD INGREDIENTS & ALLERGENS ENCYCLOPEDIA MODAL                             -->
+<!-- ============================================================================== -->
+<div class="modal fade" id="allergenModal" tabindex="-1" aria-labelledby="allergenModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white py-3 px-4 rounded-top-4">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-book-medical text-primary fs-5"></i>
+                    <h5 class="modal-title fw-bold mb-0" id="allergenModalLabel">
+                        สารานุกรมส่วนผสม วัตถุดิบ และสารก่อภูมิแพ้ของอาหารไทย 10 ชนิด
+                    </h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 bg-light">
+                <p class="text-muted small mb-3">
+                    <i class="fa-solid fa-circle-info me-1 text-primary"></i> รายละเอียดส่วนผสม วัตถุดิบ และสารก่อภูมิแพ้ของอาหารไทยตามฐานข้อมูลโมเดล YOLOv8:
+                </p>
+                
+                <div class="accordion" id="accordionFoodDetails">
+                    {% for key, food in food_details.items() %}
+                    <div class="accordion-item mb-2 border rounded-3 overflow-hidden shadow-sm" id="accordion-item-{{ key }}">
+                        <h2 class="accordion-header" id="heading-{{ loop.index }}">
+                            <button class="accordion-button collapsed fw-bold text-dark py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ loop.index }}" id="btn-accordion-{{ key }}">
+                                <i class="fa-solid fa-bowl-food me-2 text-primary"></i>
+                                <span>{{ food.name_th }}</span>
+                                <span class="text-muted fw-normal ms-2 small">({{ food.name_en }})</span>
+                            </button>
+                        </h2>
+                        <div id="collapse-{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#accordionFoodDetails">
+                            <div class="accordion-body bg-white">
+                                <p class="mb-1 text-dark"><strong>คำอธิบาย (ไทย):</strong> {{ food.description_th }}</p>
+                                <p class="text-muted mb-3 small"><strong>Description (EN):</strong> {{ food.description_en }}</p>
+                                
+                                <h6 class="fw-bold text-secondary mb-2 small"><i class="fa-solid fa-list-check me-1 text-primary"></i> รายการส่วนผสมและวัตถุดิบ:</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 8%;">#</th>
+                                                <th style="width: 46%;">ชื่อวัตถุดิบ (ภาษาไทย)</th>
+                                                <th style="width: 46%;">Ingredient Name (English)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for ing in food.ingredients %}
+                                            <tr>
+                                                <td class="text-muted">{{ loop.index }}</td>
+                                                <td>
+                                                    <strong>{{ ing.name_th }}</strong>
+                                                    {% if ing.is_allergen %}
+                                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle ms-1" style="font-size: 0.72rem;"><i class="fa-solid fa-triangle-exclamation me-1"></i>สารก่อภูมิแพ้</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td class="text-secondary">{{ ing.name_en }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="modal-footer bg-white border-top py-2 px-4 rounded-bottom-4">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark me-1"></i>ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================================== -->
+<!-- 7. LIGHTBOX MODAL                                                              -->
+<!-- ============================================================================== -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 overflow-hidden shadow-lg">
+            <div class="modal-header bg-dark text-white py-2 px-3">
+                <span class="fw-bold small" id="lightboxTitle">-</span>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 bg-black text-center">
+                <img id="lightboxImg" src="" class="img-fluid" style="max-height: 80vh;" alt="Enlarged View">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // --------------------------------------------------------------------------
+    // ALLERGY SELECTION STATE MANAGEMENT (LocalStorage)
+    // --------------------------------------------------------------------------
+    let selectedAllergies = [];
+    let currentFoodInfo = null;
+
+    function loadSavedAllergies() {
+        const saved = localStorage.getItem('user_selected_allergies');
+        if (saved) {
+            try {
+                selectedAllergies = JSON.parse(saved);
+            } catch(e) {
+                selectedAllergies = [];
+            }
+        }
+        applyAllergyChips();
+    }
+
+    function toggleChip(key) {
+        if (selectedAllergies.includes(key)) {
+            selectedAllergies = selectedAllergies.filter(k => k !== key);
+        } else {
+            selectedAllergies.push(key);
+        }
+        applyAllergyChips();
+    }
+
+    function togglePreset(keys) {
+        const allIncluded = keys.every(k => selectedAllergies.includes(k));
+        if (allIncluded) {
+            selectedAllergies = selectedAllergies.filter(k => !keys.includes(k));
+        } else {
+            keys.forEach(k => {
+                if (!selectedAllergies.includes(k)) selectedAllergies.push(k);
+            });
+        }
+        applyAllergyChips();
+    }
+
+    function clearAllAllergens() {
+        selectedAllergies = [];
+        applyAllergyChips();
+    }
+
+    function applyAllergyChips() {
+        const allChips = document.querySelectorAll('.allergy-chip');
+        allChips.forEach(chip => {
+            const key = chip.id.replace('chip-', '');
+            if (selectedAllergies.includes(key)) {
+                chip.classList.add('active');
+            } else {
+                chip.classList.remove('active');
+            }
+        });
+
+        updateAllergyCounterBadge();
+        localStorage.setItem('user_selected_allergies', JSON.stringify(selectedAllergies));
+        
+        if (currentFoodInfo) {
+            renderAllergyAnalysis();
+        }
+    }
+
+    function updateAllergyCounterBadge() {
+        const counter = document.getElementById('selected-allergy-counter');
+        if (counter) {
+            counter.textContent = `เลือก: ${selectedAllergies.length} รายการ`;
+            if (selectedAllergies.length > 0) {
+                counter.className = 'badge bg-danger rounded-pill px-3 py-1';
+            } else {
+                counter.className = 'badge bg-secondary rounded-pill px-3 py-1';
+            }
+        }
+    }
+
+    function useQuickLink(url) {
+        document.getElementById('imageUrl').value = url;
+    }
+
+    // Open dish modal and expand target dish
+    function openClassModal(className) {
+        const modalEl = document.getElementById('allergenModal');
+        const allergenModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        allergenModal.show();
+        
+        setTimeout(() => {
+            const buttons = modalEl.querySelectorAll('.accordion-button');
+            for (const btn of buttons) {
+                if (btn.textContent.includes(className)) {
+                    if (btn.classList.contains('collapsed')) {
+                        btn.click();
+                    }
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    break;
+                }
+            }
+        }, 350);
+    }
+
+    // Lightbox modal
+    function openLightbox(src, title) {
+        if (!src) return;
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightboxTitle').textContent = title || 'ภาพขนาดเต็ม';
+        const modal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+        modal.show();
+    }
+
+    // --------------------------------------------------------------------------
+    // DRAG & DROP FILE HANDLING
+    // --------------------------------------------------------------------------
+    const dropzone = document.getElementById('dropzone');
+    const imageFileInput = document.getElementById('imageFile');
+
+    if (dropzone) {
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add('dragover');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove('dragover');
+            });
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                imageFileInput.files = files;
+                handleFileSelect(imageFileInput);
+            }
+        });
+    }
+
+    function handleFileSelect(input) {
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('fileThumbPreview').src = e.target.result;
+                document.getElementById('fileNamePreview').textContent = file.name;
+                document.getElementById('fileSizePreview').textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+                document.getElementById('filePreviewCard').style.display = 'flex';
+                document.getElementById('dropzone').style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function clearSelectedFile(e) {
+        if (e) e.stopPropagation();
+        imageFileInput.value = '';
+        document.getElementById('filePreviewCard').style.display = 'none';
+        document.getElementById('dropzone').style.display = 'block';
+    }
+
+    // --------------------------------------------------------------------------
+    // DYNAMIC ALLERGY ANALYSIS RENDERER
+    // --------------------------------------------------------------------------
+    function renderAllergyAnalysis() {
+        if (!currentFoodInfo || !currentFoodInfo.ingredients) return;
+
+        const allergyAlertContainer = document.getElementById('allergy-alert-container');
+        const ingredientsChipsContainer = document.getElementById('ingredients-chips-container');
+        const ingredientsTableBody = document.getElementById('ingredients-table-body');
+        const ingredients = currentFoodInfo.ingredients;
+
+        // Match ingredients
+        const matchedAllergens = [];
+        ingredients.forEach(ing => {
+            if (selectedAllergies.includes(ing.key)) {
+                matchedAllergens.push(ing);
+            }
+        });
+
+        // 1. Reactive Alert Card
+        if (selectedAllergies.length === 0) {
+            allergyAlertContainer.innerHTML = `
+                <div class="p-3 rounded-3" style="background-color: #f8fafc; border: 1.5px solid #e2e8f0;">
+                    <div class="small text-muted">
+                        <i class="fa-solid fa-circle-info text-primary me-1"></i> คุณยังไม่ได้เลือกวัตถุดิบที่แพ้ สามารถเลือกวัตถุดิบที่คุณแพ้ด้านล่างเพื่อตรวจสอบความปลอดภัยได้ทันที
+                    </div>
+                </div>
+            `;
+        } else if (matchedAllergens.length > 0) {
+            let matchedBadges = '';
+            matchedAllergens.forEach(item => {
+                matchedBadges += `<span class="badge bg-danger fs-6 px-3 py-1 rounded-pill me-1 mb-1"><i class="fa-solid fa-triangle-exclamation me-1"></i>${item.name_th} (${item.name_en})</span>`;
+            });
+
+            allergyAlertContainer.innerHTML = `
+                <div class="p-3 rounded-3" style="background-color: #fff1f2; border: 1.5px solid #fecdd3;">
+                    <div class="fw-bold text-danger fs-6 mb-1"><i class="fa-solid fa-circle-exclamation me-1"></i> คำเตือน! พบสารก่อภูมิแพ้ที่คุณระบุในเมนูนี้</div>
+                    <div class="small text-secondary mb-2">ตรวจพบตรงกับรายการที่คุณแพ้ (${matchedAllergens.length} รายการ)</div>
+                    <div class="d-flex flex-wrap my-1">${matchedBadges}</div>
+                    <div class="small text-danger fw-medium mt-2" style="font-size: 0.78rem;">
+                        <i class="fa-solid fa-shield-halved me-1"></i> เพื่อความปลอดภัย: กรุณาหลีกเลี่ยงการรับประทาน หรือแจ้งผู้ปรุงอาหาร
+                    </div>
+                </div>
+            `;
+        } else {
+            allergyAlertContainer.innerHTML = `
+                <div class="p-3 rounded-3" style="background-color: #f0fdf4; border: 1.5px solid #bbf7d0;">
+                    <div class="fw-bold text-success fs-6 mb-1"><i class="fa-solid fa-circle-check me-1"></i> ปลอดภัย! ไม่พบวัตถุดิบที่คุณระบุว่าแพ้</div>
+                    <div class="small text-secondary">ไม่พบส่วนผสมที่ตรงกับรายการที่คุณแพ้ (${selectedAllergies.length} รายการ) สามารถรับประทานได้อย่างมั่นใจ</div>
+                </div>
+            `;
+        }
+
+        // 2. Render Visual Ingredient Chips
+        ingredientsChipsContainer.innerHTML = '';
+        document.getElementById('ingredients-count-badge').textContent = `${ingredients.length} ส่วนผสม`;
+
+        ingredients.forEach(ing => {
+            const isUserAllergic = selectedAllergies.includes(ing.key);
+            const chip = document.createElement('div');
+            chip.className = `ing-badge ${isUserAllergic ? 'ing-danger' : ''}`;
+            chip.innerHTML = `
+                <span><strong>${ing.name_th}</strong></span>
+                <span class="ing-en">(${ing.name_en})</span>
+                ${isUserAllergic ? '<span class="badge bg-danger rounded-pill px-2 py-0 ms-1" style="font-size: 0.68rem;"><i class="fa-solid fa-triangle-exclamation me-1"></i>คุณแพ้</span>' : ''}
+            `;
+            ingredientsChipsContainer.appendChild(chip);
+        });
+
+        // 3. Render Detailed Table (Collapsible)
+        ingredientsTableBody.innerHTML = '';
+        ingredients.forEach((ing, index) => {
+            const tr = document.createElement('tr');
+            const isUserAllergic = selectedAllergies.includes(ing.key);
+
+            if (isUserAllergic) {
+                tr.className = 'table-danger';
+            }
+
+            tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td>
+                    <strong>${ing.name_th}</strong>
+                    ${isUserAllergic ? '<span class="badge bg-danger ms-1"><i class="fa-solid fa-triangle-exclamation me-1"></i>คุณแพ้</span>' : ''}
+                </td>
+                <td>
+                    <span class="${isUserAllergic ? 'text-danger fw-bold' : 'text-dark'}">${ing.name_en}</span>
+                </td>
+                <td>
+                    ${isUserAllergic 
+                        ? '<span class="badge bg-danger"><i class="fa-solid fa-ban me-1"></i>แพ้ (Allergen)</span>' 
+                        : (ing.is_allergen 
+                            ? '<span class="badge bg-light text-secondary border"><i class="fa-solid fa-triangle-exclamation me-1 text-warning"></i>สารก่อภูมิแพ้</span>' 
+                            : '<span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>ปลอดภัย</span>')}
+                </td>
+            `;
+            ingredientsTableBody.appendChild(tr);
+        });
+    }
+
+    // --------------------------------------------------------------------------
+    // PREDICTION SUBMISSION & PROGRESS BARS
+    // --------------------------------------------------------------------------
+    async function submitForm(formId) {
+        const form = document.getElementById(formId);
+        const formData = new FormData(form);
+        
+        formData.append('allergies', JSON.stringify(selectedAllergies));
+
+        document.getElementById('result-section').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+        
+        try {
+            const response = await fetch('/predict', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            
+            document.getElementById('loading').style.display = 'none';
+            
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            
+            document.getElementById('res-original').src = data.original;
+            const resResult = document.getElementById('res-result'); if (resResult) resResult.src = data.result;
+            
+            const notifierBanner = document.getElementById('notifier-banner');
+            const predList = document.getElementById('res-predictions');
+            
+            predList.innerHTML = '';
+
+            if (!data.is_found || data.notifier) {
+                notifierBanner.classList.remove('d-none');
+                notifierBanner.classList.add('d-flex');
+                document.getElementById('notifier-title').textContent = data.notifier || 'ไม่พบข้อมูลอาหารที่ชัดเจน';
+                document.getElementById('notifier-desc').textContent = `ค่าความมั่นใจสูงสุดเพียง ${data.max_conf}% (เกณฑ์การตรวจจับต้องมากกว่า 70%)`;
+
+                document.getElementById('food-title-box').style.display = 'none';
+                document.getElementById('prediction-ranking-box').style.display = 'none';
+                if (document.getElementById('result-allergy-tier')) document.getElementById('result-allergy-tier').style.display = 'none';
+
+                const li = document.createElement('li');
+                li.className = 'list-group-item list-group-item-warning d-flex justify-content-between align-items-center py-2 border-0 rounded-3';
+                li.innerHTML = `<span><i class="fa-solid fa-circle-exclamation text-warning me-2"></i><strong>${data.notifier || 'ไม่พบข้อมูล'}</strong></span><span class="badge bg-secondary">สูงสุด ${data.max_conf}%</span>`;
+                predList.appendChild(li);
+
+            } else {
+                notifierBanner.classList.remove('d-flex');
+                notifierBanner.classList.add('d-none');
+
+                document.getElementById('food-title-box').style.display = 'block';
+                document.getElementById('prediction-ranking-box').style.display = 'block';
+                if (document.getElementById('result-allergy-tier')) document.getElementById('result-allergy-tier').style.display = 'block';
+                if (document.getElementById('allergy-alert-container')) document.getElementById('allergy-alert-container').style.display = 'block';
+                if (document.getElementById('ingredients-section')) document.getElementById('ingredients-section').style.display = 'block';
+
+                if (data.food_info) {
+                    document.getElementById('food-title-th').textContent = data.food_info.name_th;
+                    document.getElementById('food-title-en').textContent = `(${data.food_info.name_en})`;
+                    document.getElementById('food-desc-th').textContent = data.food_info.description_th || '';
+                    document.getElementById('food-desc-en').textContent = data.food_info.description_en || '';
+                } else {
+                    document.getElementById('food-title-th').textContent = data.top_class_id || 'อาหารไทย';
+                    document.getElementById('food-title-en').textContent = '';
+                }
+
+                document.getElementById('food-conf-badge').innerHTML = `ความมั่นใจ ${data.max_conf}%`;
+
+                // Progress Bar Prediction List
+                if (data.predictions && data.predictions.length > 0) {
+                    data.predictions.forEach((p, idx) => {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item py-1 px-1 border-0 border-bottom';
+                        
+                        let percent = 0;
+                        const match = p.match(/\(([\d\.]+)%\)/);
+                        if (match) {
+                            percent = parseFloat(match[1]);
+                        } else if (idx === 0) {
+                            percent = data.max_conf;
+                        }
+
+                        const barColor = idx === 0 ? 'bg-success' : 'bg-primary';
+                        const rankNum = `${idx + 1}.`;
+
+                        li.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold ${idx === 0 ? 'text-dark' : 'text-secondary'} small">${rankNum} ${p}</span>
+                                <span class="badge ${idx === 0 ? 'bg-success' : 'bg-secondary'} rounded-pill" style="font-size: 0.72rem;">${percent.toFixed(1)}%</span>
+                            </div>
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar ${barColor} progress-bar-striped" role="progressbar" style="width: ${percent}%;" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        `;
+                        predList.appendChild(li);
+                    });
+                }
+
+                currentFoodInfo = data.food_info;
+                renderAllergyAnalysis();
+            }
+            
+            document.getElementById('result-section').style.display = 'block';
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+            
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('loading').style.display = 'none';
+            alert('เกิดข้อผิดพลาดในการประมวลผล กรุณาลองใหม่อีกครั้ง');
+        }
+    }
+
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm('uploadForm');
+    });
+
+    document.getElementById('urlForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm('urlForm');
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSavedAllergies();
+    });
+</script>
+
+</body>
+</html>

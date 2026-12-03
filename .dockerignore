@@ -1,0 +1,46 @@
+# Ignore huge Dataset (3.8GB), training runs, reports, diagrams, and slides
+01_ชุดข้อมูลและโมเดล_AI/
+02_เอกสารรายงานเล่ม/
+03_แผนภาพระบบ_Diagrams/
+04_สไลด์และบทพูดนำเสนอ/
+Dataset/
+runs/
+_OLD/
+fonts/
+static/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Version Control
+.git/
+.gitignore
+
+# Office documents and diagrams source
+*.docx
+*.drawio
+*.pptx
+
+# Temporary uploads & results
+ระบบงาน/static/uploads/*
+!ระบบงาน/static/uploads/.gitkeep
+ระบบงาน/static/results/*
+!ระบบงาน/static/results/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
+static/results/*
+!static/results/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

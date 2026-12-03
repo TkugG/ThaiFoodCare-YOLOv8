@@ -1,0 +1,36 @@
+#!/bin/sh
+# ==============================================================================
+# Git pre-push hook: Enforce Pull Request workflow for non-owner machines
+# Only PC: LAPTOP-VTPIIC08 is permitted to push directly to 'main'.
+# ==============================================================================
+
+ALLOWED_HOST="LAPTOP-VTPIIC08"
+CURRENT_HOST="${COMPUTERNAME:-$(hostname 2>/dev/null)}"
+
+is_allowed_host() {
+    case "$1" in
+        [Ll][Aa][Pp][Tt][Oo][Pp]-[Vv][Tt][Pp][Ii][Ii][Cc]08) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$remote_ref" = "refs/heads/main" ]; then
+        if ! is_allowed_host "$CURRENT_HOST"; then
+            echo ""
+            echo "========================================================================"
+            echo "[BLOCKED] Direct push to 'main' is NOT allowed from host: $CURRENT_HOST"
+            echo "Only PC '$ALLOWED_HOST' may push directly to 'main'."
+            echo ""
+            echo "กรุณาสร้าง Branch ใหม่และส่งเป็น Pull Request (PR) เท่านั้น:"
+            echo "  git checkout -b feat/your-branch"
+            echo "  git push -u origin feat/your-branch"
+            echo "  gh pr create --base main"
+            echo "========================================================================"
+            echo ""
+            exit 1
+        fi
+    fi
+done
+
+exit 0

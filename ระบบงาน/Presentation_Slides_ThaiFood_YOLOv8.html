@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สไลด์นำเสนอโครงงาน - Thai Street Food Classification YOLOv8</title>
+    
+    <!-- Google Fonts: Kanit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- html2pdf.js for Direct PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-dark: #090d16;
+            --primary-blue: #1e3a8a;
+            --accent-blue: #2563eb;
+            --accent-cyan: #0284c7;
+            --accent-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+            --accent-gold: #d97706;
+            --success: #059669;
+            --danger: #dc2626;
+            --bg-canvas: #0b0f19;
+            --card-bg: #ffffff;
+            --card-subtle: #f8fafc;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --slide-w: 1140px;
+            --slide-h: 641px; /* 16:9 Aspect Ratio */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Kanit', 'Inter', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.35;
+        }
+
+        /* Top App Navigation & Controls */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            color: #ffffff;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand-badge {
+            background: var(--accent-gradient);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-family: 'Kanit', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary-action {
+            background: #2563eb;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary-action:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-speaker {
+            background: rgba(217, 119, 6, 0.2);
+            border-color: rgba(217, 119, 6, 0.4);
+            color: #fbbf24;
+        }
+
+        .btn-speaker:hover {
+            background: rgba(217, 119, 6, 0.35);
+        }
+
+        /* View Mode Switcher */
+        .view-switch {
+            display: flex;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 6px;
+            padding: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .view-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-family: 'Kanit', sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .view-btn.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Main Workspace */
+        .main-container {
+            margin-top: 56px;
+            padding: 20px 16px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            transition: all 0.3s ease;
+        }
+
+        /* Presentation Mode (Single Slide View) */
+        body.presentation-mode .main-container {
+            padding: 16px 0 60px;
+            justify-content: center;
+            min-height: calc(100vh - 56px);
+        }
+
+        body.presentation-mode .slide-wrapper {
+            display: none;
+        }
+
+        body.presentation-mode .slide-wrapper.active-slide {
+            display: block;
+            animation: slideFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Slide Container */
+        .slide-wrapper {
+            position: relative;
+        }
+
+        .slide-card {
+            width: var(--slide-w);
+            height: var(--slide-h);
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            padding: 24px 34px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Slide Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .header-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slide-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .slide-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-num-badge {
+            background: var(--card-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+            padding: 3px 10px;
+            border-radius: 16px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        /* Slide Body Layouts */
+        .slide-body {
+            flex: 1;
+            display: flex;
+            gap: 16px;
+            overflow: hidden;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+
+        .grid-2-1 {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .grid-1-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        /* Reusable Card Components */
+        .content-card {
+            background: var(--card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .content-card.primary-card {
+            background: linear-gradient(145deg, #f0f7ff 0%, #e0f0fe 100%);
+            border-color: #bae6fd;
+        }
+
+        .content-card.success-card {
+            background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+            border-color: #a7f3d0;
+        }
+
+        .content-card.warning-card {
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: #fde68a;
+        }
+
+        .content-card.danger-card {
+            background: linear-gradient(145deg, #fef2f2 0%, #fee2e2 100%);
+            border-color: #fecaca;
+        }
+
+        .card-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12.5px;
+            color: var(--text-body);
+        }
+
+        .card-list li {
+            position: relative;
+            padding-left: 14px;
+            line-height: 1.35;
+        }
+
+        .card-list li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            color: var(--accent-blue);
+            font-size: 15px;
+            top: -2px;
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background: #ffffff;
+            border-left: 3px solid var(--accent-blue);
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .highlight-box strong {
+            color: var(--primary-blue);
+        }
+
+        /* Stat Metrics */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .stat-badge {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 8px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .stat-value {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Slide Footer */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 8px;
+            margin-top: 10px;
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ===================================================================
+           IMAGE GALLERY & THUMBNAIL STYLING
+           =================================================================== */
+        .food-gallery-10 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .food-thumb-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .food-thumb-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .food-thumb-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 72px;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+
+        .food-thumb-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-thumb-num {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        .food-thumb-badge {
+            position: absolute;
+            bottom: 3px;
+            right: 3px;
+            font-size: 8.5px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .food-thumb-info {
+            padding: 4px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .food-thumb-name-th {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .food-thumb-name-en {
+            font-size: 8.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Problem Visual Comparison (Slide 2) */
+        .visual-comparison-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin: 3px 0 5px;
+        }
+
+        .comp-card {
+            border: 1px solid #fed7aa;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #ffffff;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comp-card img {
+            width: 100%;
+            height: 70px;
+            object-fit: cover;
+        }
+
+        .comp-info {
+            padding: 3px 2px;
+            background: #fff7ed;
+            border-top: 1px solid #fed7aa;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .comp-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9a3412;
+            line-height: 1.2;
+        }
+
+        .comp-desc {
+            font-size: 8.5px;
+            color: #c2410c;
+            line-height: 1.2;
+        }
+
+        /* Allergen Grid (Slide 2) */
+        .allergen-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin: 3px 0 5px;
+        }
+
+        .allergen-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #ffffff;
+            border: 1px solid #fde68a;
+            padding: 4px 6px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #92400e;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .allergen-item i {
+            font-size: 11.5px;
+            width: 14px;
+            text-align: center;
+        }
+
+        /* Solution Features List (Slide 2) */
+        .solution-feature-box {
+            background: #ffffff;
+            border: 1px solid #a7f3d0;
+            border-radius: 7px;
+            padding: 5px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .solution-feature-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #065f46;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .solution-feature-desc {
+            font-size: 9.5px;
+            color: #047857;
+            line-height: 1.3;
+        }
+
+        /* Cover Slide Specifics */
+        .slide-card.cover-slide {
+            background: radial-gradient(circle at 80% 20%, #1e3a8a 0%, #0f172a 65%, #080c14 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px 40px;
+        }
+
+        .cover-slide .slide-header,
+        .cover-slide .slide-footer {
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+        }
+
+        .cover-grid-hero {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 22px;
+            align-items: center;
+            margin: auto 0;
+        }
+
+        .cover-hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cover-badge {
+            align-self: flex-start;
+            background: rgba(37, 99, 235, 0.25);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #60a5fa;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .cover-title {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .cover-subtitle {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .cover-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 4px;
+        }
+
+        .cover-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .meta-caption {
+            font-size: 9.5px;
+            color: #94a3b8;
+        }
+
+        .meta-val {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* Cover Image Showcase */
+        .cover-hero-right {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-img-box {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 95px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-img-box .ai-tag {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #38bdf8;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        .hero-img-box .conf-tag {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: #059669;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        /* Pipeline Steps */
+        .pipeline-card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .pipe-step-box {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 4px;
+        }
+
+        .pipe-step-box i {
+            font-size: 18px;
+            color: var(--accent-blue);
+        }
+
+        .pipe-step-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .pipe-step-desc {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        /* AI Threshold Visual Demo */
+        .threshold-demo-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .demo-case-card {
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .demo-case-card.accept {
+            background: #ecfdf5;
+            border: 1.5px solid #10b981;
+        }
+
+        .demo-case-card.reject {
+            background: #fef2f2;
+            border: 1.5px solid #ef4444;
+        }
+
+        .demo-case-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .demo-case-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tags */
+        .tag-stir { background: #fee2e2; color: #b91c1c; }
+        .tag-soup { background: #e0f2fe; color: #0369a1; }
+        .tag-curry { background: #fef3c7; color: #b45309; }
+        .tag-spicy { background: #f3e8ff; color: #7e22ce; }
+
+        /* Floating Speaker Notes Drawer */
+        .speaker-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0f172a;
+            border-top: 2px solid var(--accent-gold);
+            color: #f8fafc;
+            padding: 16px 28px;
+            z-index: 990;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .speaker-drawer.open {
+            transform: translateY(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .drawer-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drawer-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .speaker-script-content {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .speaker-script-content blockquote {
+            border-left: 3px solid #fbbf24;
+            padding-left: 10px;
+            font-style: italic;
+            color: #fef08a;
+            margin-bottom: 6px;
+        }
+
+        .speaker-script-content .tip-box {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 6px;
+        }
+
+        /* Bottom Floating Slide Navigator (for Presentation Mode) */
+        .slide-navigator-bar {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 900;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .nav-arrow-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+        }
+
+        .nav-arrow-btn:hover:not(:disabled) {
+            background: #2563eb;
+        }
+
+        .nav-arrow-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter-txt {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           PRINT STYLES FOR EXACT A4 LANDSCAPE (297mm x 210mm) WITHOUT OVERFLOW
+           ========================================================================== */
+        @media print {
+            @page {
+                size: 297mm 210mm;
+                margin: 0mm;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 297mm !important;
+                height: 210mm !important;
+            }
+
+            .top-navbar,
+            .slide-navigator-bar,
+            .speaker-drawer,
+            .no-print {
+                display: none !important;
+            }
+
+            .main-container {
+                margin: 0 !important;
+                padding: 0 !important;
+                gap: 0 !important;
+                display: block !important;
+            }
+
+            .slide-wrapper {
+                display: block !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                max-height: 210mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .slide-wrapper:last-child {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .slide-card {
+                width: 297mm !important;
+                height: 210mm !important;
+                max-height: 210mm !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 8mm 12mm 6mm !important;
+                page-break-inside: avoid !important;
+                box-sizing: border-box !important;
+            }
+
+            .slide-card.cover-slide {
+                background: #0f172a !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP CONTROL BAR -->
+    <header class="top-navbar no-print">
+        <div class="nav-brand">
+            <i class="fa-solid fa-bowl-food" style="color: #60a5fa; font-size: 18px;"></i>
+            <span>Thai Food YOLOv8 Presentation</span>
+            <span class="brand-badge">PRO VISUAL</span>
+        </div>
+
+        <div class="nav-controls">
+            <!-- View Mode Switch -->
+            <div class="view-switch">
+                <button class="view-btn active" id="btnModeSingle" onclick="setViewMode('single')">
+                    <i class="fa-solid fa-expand"></i> ทีละสไลด์
+                </button>
+                <button class="view-btn" id="btnModeAll" onclick="setViewMode('all')">
+                    <i class="fa-solid fa-table-cells"></i> ดูทั้งหมด
+                </button>
+            </div>
+
+            <!-- Speaker Script Button -->
+            <button class="btn-action btn-speaker" onclick="toggleSpeakerNotes()">
+                <i class="fa-solid fa-microphone-lines"></i> บทพูดหน้าห้อง
+            </button>
+
+            <!-- Print / PDF Buttons -->
+            <button class="btn-action" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> พิมพ์ / บันทึก PDF
+            </button>
+            <button class="btn-action btn-primary-action" onclick="exportToPdfDirect()">
+                <i class="fa-solid fa-file-pdf"></i> ดาวน์โหลด PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN SLIDES CONTAINER -->
+    <main class="main-container" id="presentationContainer">
+
+        <!-- ===================================================================
+             SLIDE 1: COVER & HERO VISUAL SHOWCASE
+             =================================================================== -->
+        <div class="slide-wrapper active-slide" id="slide-1" data-slide-index="1">
+            <div class="slide-card cover-slide">
+                <div class="slide-header">
+                    <div class="cover-badge">
+                        <i class="fa-solid fa-graduation-cap"></i> สเปเชียลท็อปปิก / Special Topic Senior Project
+                    </div>
+                    <div style="font-size: 12px; color: #94a3b8;">
+                        <i class="fa-solid fa-calendar-days"></i> โครงงานปัญญาประดิษฐ์ประยุกต์ / AI Senior Project
+                    </div>
+                </div>
+
+                <div class="cover-grid-hero">
+                    <!-- Left: Title & Descriptions -->
+                    <div class="cover-hero-left">
+                        <h1 class="cover-title">
+                            ระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิด<br>
+                            <span style="background: linear-gradient(90deg, #60a5fa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                และสตรีทฟู้ดยอดนิยมด้วย YOLOv8
+                            </span>
+                        </h1>
+                        <p class="cover-subtitle">
+                            Thai Street Food Classification and Real-Time Decision Support System with 75% Confidence Cutoff & Food Allergen Alert via Flask
+                        </p>
+
+                        <div class="cover-meta-grid">
+                            <div class="cover-meta-item">
+                                <span class="meta-caption"><i class="fa-solid fa-microchip"></i> สถาปัตยกรรม AI</span>
+                                <span class="meta-val">YOLOv8 Large (224x224)</span>
+                            </div>
+                            <div class="cover-meta-item">
+                                <span class="meta-caption"><i class="fa-solid fa-database"></i> ชุดข้อมูลฝึกสอน</span>
+                                <span class="meta-val">TH-FOOD-50 (3,514 ภาพ)</span>
+                            </div>
+                            <div class="cover-meta-item">
+                                <span class="meta-caption"><i class="fa-solid fa-shield-halved"></i> ระบบความปลอดภัย</span>
+                                <span class="meta-val">75% Cutoff & Allergen Alert</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual Food Showcase with Real Dataset Images -->
+                    <div class="cover-hero-right">
+                        <div class="hero-img-box">
+                            <img src="static/presentation_images/kaphrao.jpg" alt="ผัดกะเพรา">
+                            <span class="ai-tag">PhatKaphrao</span>
+                            <span class="conf-tag">98.4%</span>
+                        </div>
+                        <div class="hero-img-box">
+                            <img src="static/presentation_images/tomyum.jpg" alt="ต้มยำกุ้ง">
+                            <span class="ai-tag">TomYumGoong</span>
+                            <span class="conf-tag">97.2%</span>
+                        </div>
+                        <div class="hero-img-box">
+                            <img src="static/presentation_images/moo_tod.jpg" alt="หมูทอดกระเทียม">
+                            <span class="ai-tag">KhaoMooTod</span>
+                            <span class="conf-tag">95.6%</span>
+                        </div>
+                        <div class="hero-img-box">
+                            <img src="static/presentation_images/boo_pongali.jpg" alt="ปูผัดผงกะหรี่">
+                            <span class="ai-tag">BooPadPongali</span>
+                            <span class="conf-tag">96.8%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left">
+                        <i class="fa-solid fa-laptop-code"></i> พัฒนาด้วย Python Flask, PyTorch & Ultralytics
+                    </div>
+                    <div>สไลด์ที่ 1 / 7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SLIDE 2: PROBLEM & MOTIVATION WITH VISUAL COMPARISON
+             =================================================================== -->
+        <div class="slide-wrapper" id="slide-2" data-slide-index="2">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="header-title-group">
+                        <span class="slide-pill"><i class="fa-solid fa-circle-exclamation"></i> Problem Statement & Solution</span>
+                        <h2 class="slide-title">ที่มา ความสำคัญของปัญหา และแนวทางแก้ไข</h2>
+                    </div>
+                    <span class="slide-num-badge">02 / 07</span>
+                </div>
+
+                <div class="slide-body">
+                    <div class="grid-3col">
+                        <!-- Problem 1: Visual Dish Similarity -->
+                        <div class="content-card danger-card">
+                            <div>
+                                <div class="card-heading" style="color: #b91c1c;">
+                                    <i class="fa-solid fa-eye-slash"></i> 1. อาหารไทยหน้าตาคล้ายกันมาก
+                                </div>
+                                <p style="font-size: 11px; color: #7f1d1d; line-height: 1.3; margin-top: 2px;">
+                                    เมนูผัดผักสีเขียวมีรูปลักษณ์และสีสันใกล้เคียงกันจนแยกด้วยตาเปล่าได้ยาก:
+                                </p>
+                            </div>
+
+                            <!-- Real Image Comparison of 3 Similar Green Vegetable Dishes -->
+                            <div class="visual-comparison-row">
+                                <div class="comp-card">
+                                    <img src="static/presentation_images/phat_kana.jpg" alt="ผัดคะน้า">
+                                    <div class="comp-info">
+                                        <div class="comp-title">ผัดคะน้า</div>
+                                        <div class="comp-desc">ใบเขียวเข้ม ก้านกรอบ</div>
+                                    </div>
+                                </div>
+                                <div class="comp-card">
+                                    <img src="static/presentation_images/phat_pak.jpg" alt="ผัดผักรวมมิตร">
+                                    <div class="comp-info">
+                                        <div class="comp-title">ผัดผักรวม</div>
+                                        <div class="comp-desc">ผักหลายชนิด ซอสเคลือบ</div>
+                                    </div>
+                                </div>
+                                <div class="comp-card">
+                                    <img src="static/presentation_images/yord_mala.jpg" alt="ผัดยอดมะระ">
+                                    <div class="comp-info">
+                                        <div class="comp-title">ผัดยอดมะระ</div>
+                                        <div class="comp-desc">ใบหยัก รสขมกลมกล่อม</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <ul class="card-list" style="font-size: 11px; gap: 4px;">
+                                <li><strong>ความสับสนทางสายตา:</strong> สีเขียว น้ำมันเคลือบผิว และการจัดจานคล้ายกันมาก</li>
+                                <li><strong>อุปสรรคนักท่องเที่ยว:</strong> ผู้ที่ไม่คุ้นเคยอาหารไทยไม่สามารถทราบชื่อเมนูได้</li>
+                                <li><strong>ค้นหาต่อไม่ได้:</strong> เมื่อไม่ทราบชื่อเมนู จะสืบค้นวัตถุดิบและข้อมูลโภชนาการไม่ได้</li>
+                            </ul>
+
+                            <div class="highlight-box" style="border-color: #ef4444; margin-top: auto;">
+                                <strong>Pain Point:</strong> ไม่ทราบชื่อเมนู จึงไม่สามารถค้นหาข้อมูลต่อได้
+                            </div>
+                        </div>
+
+                        <!-- Problem 2: Allergen Risks -->
+                        <div class="content-card warning-card">
+                            <div>
+                                <div class="card-heading" style="color: #b45309;">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> 2. เสี่ยงอันตรายจากสารก่อภูมิแพ้แฝง
+                                </div>
+                                <p style="font-size: 11px; color: #78350f; line-height: 1.3; margin-top: 2px;">
+                                    อาหารไทยมักมีส่วนผสมแฝงที่ไม่ปรากฏชัดในชื่อจานอาหาร:
+                                </p>
+                            </div>
+
+                            <!-- Allergen Grid (6 Risk Groups) -->
+                            <div class="allergen-grid-6">
+                                <div class="allergen-item">
+                                    <i class="fa-solid fa-shrimp" style="color: #dc2626;"></i> กุ้งแห้ง / ซีฟู้ด
+                                </div>
+                                <div class="allergen-item">
+                                    <i class="fa-solid fa-seedling" style="color: #d97706;"></i> ถั่วลิสงคั่ว / ถั่วบด
+                                </div>
+                                <div class="allergen-item">
+                                    <i class="fa-solid fa-egg" style="color: #eab308;"></i> ไข่ไก่ / ผลิตภัณฑ์นม
+                                </div>
+                                <div class="allergen-item">
+                                    <i class="fa-solid fa-fish" style="color: #0284c7;"></i> น้ำปลา / กะปิ
+                                </div>
+                                <div class="allergen-item">
+                                    <i class="fa-solid fa-wheat-awn" style="color: #b45309;"></i> แป้งสาลี / กลูเตน
+                                </div>
+                                <div class="allergen-item">
+                                    <i class="fa-solid fa-pepper-hot" style="color: #b91c1c;"></i> พริกเผา / ซอสปรุงรส
+                                </div>
+                            </div>
+
+                            <ul class="card-list" style="font-size: 11px; gap: 4px;">
+                                <li><strong>วัตถุดิบแฝง (Hidden):</strong> ใช้น้ำมันกระทะร่วมกัน หรือใส่เครื่องปรุงที่ไม่ระบุในชื่อ</li>
+                                <li><strong>อันตรายต่อสุขภาพ:</strong> ผู้มีภาวะ Food Allergy เสี่ยงเกิดอาการแพ้รุนแรง (Anaphylaxis)</li>
+                                <li><strong>ขาดระบบตรวจสอบ:</strong> ไม่มีเครื่องมือช่วยเตือนสารก่อภูมิแพ้ ณ จุดรับประทานจริง</li>
+                            </ul>
+
+                            <div class="highlight-box" style="border-color: #f59e0b; margin-top: auto;">
+                                <strong>ความต้องการ:</strong> ช่วยตรวจจับวัตถุดิบและสารก่อภูมิแพ้ทันที
+                            </div>
+                        </div>
+
+                        <!-- Solution -->
+                        <div class="content-card success-card">
+                            <div>
+                                <div class="card-heading" style="color: #047857;">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> 3. โซลูชัน AI ของโครงงาน
+                                </div>
+                                <p style="font-size: 11px; color: #065f46; line-height: 1.3; margin-top: 2px;">
+                                    ยกระดับความสะดวกและความปลอดภัยด้วย AI Image Classification:
+                                </p>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 5px; margin: 2px 0;">
+                                <div class="solution-feature-box">
+                                    <span class="solution-feature-title"><i class="fa-solid fa-microchip"></i> YOLOv8 Deep Learning</span>
+                                    <span class="solution-feature-desc">ถ่ายรูปหรือวาง URL จำแนกชื่อเมนู 10 คลาสได้ทันที แม่นยำระดับมิลลิวินาที</span>
+                                </div>
+                                <div class="solution-feature-box">
+                                    <span class="solution-feature-title"><i class="fa-solid fa-chart-simple"></i> Top-3 Predictions & Conf</span>
+                                    <span class="solution-feature-desc">แสดง 3 อันดับความน่าจะเป็น พร้อม % ความเชื่อมั่นเพื่อช่วยยืนยัน</span>
+                                </div>
+                                <div class="solution-feature-box">
+                                    <span class="solution-feature-title"><i class="fa-solid fa-shield-halved"></i> 75% Cutoff & Allergen Alert</span>
+                                    <span class="solution-feature-desc">ปฏิเสธภาพหลอก และจับคู่ฐานข้อมูลสารก่อภูมิแพ้ 6 กลุ่มเตือนทันที</span>
+                                </div>
+                            </div>
+
+                            <div class="highlight-box" style="border-color: #10b981; margin-top: auto;">
+                                <strong>ผลลัพธ์:</strong> ใช้งานง่าย ทราบผลเรียลไทม์ และปลอดภัย 100%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left"><i class="fa-solid fa-lightbulb"></i> มุ่งเน้นแก้ปัญหา Pain Point เรื่องความไม่ชัดเจนของชื่อและส่วนผสมอาหาร</div>
+                    <div>สไลด์ที่ 2 / 7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SLIDE 3: DATASET & 10 FOOD CLASSES (VISUAL GALLERY)
+             =================================================================== -->
+        <div class="slide-wrapper" id="slide-3" data-slide-index="3">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="header-title-group">
+                        <span class="slide-pill"><i class="fa-solid fa-database"></i> Dataset & Scope</span>
+                        <h2 class="slide-title">ชุดข้อมูล TH-FOOD-50 และ 10 เมนูอาหารในโมเดล</h2>
+                    </div>
+                    <span class="slide-num-badge">03 / 07</span>
+                </div>
+
+                <div class="slide-body">
+                    <div class="grid-1-2" style="grid-template-columns: 0.9fr 2.3fr;">
+                        <!-- Left: Stats Summary -->
+                        <div class="content-card primary-card" style="justify-content: space-between;">
+                            <div>
+                                <div class="card-heading" style="color: #1e3a8a;">
+                                    <i class="fa-solid fa-chart-pie"></i> สถิติ Dataset
+                                </div>
+                                <p style="font-size: 11px; color: var(--text-body); margin-top: 2px;">
+                                    คัดสรร 10 คลาสยอดนิยมจาก <strong>TH-FOOD-50</strong>
+                                </p>
+                            </div>
+                            
+                            <div class="stat-badge" style="background: #ffffff;">
+                                <span class="stat-value" style="font-size: 22px;">3,514</span>
+                                <span class="stat-label">ภาพถ่ายอาหารไทยทั้งหมด</span>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                                <div class="stat-badge">
+                                    <span class="stat-value" style="color: #059669; font-size: 16px;">2,811</span>
+                                    <span class="stat-label">Train (80%)</span>
+                                </div>
+                                <div class="stat-badge">
+                                    <span class="stat-value" style="color: #d97706; font-size: 16px;">703</span>
+                                    <span class="stat-label">Test (20%)</span>
+                                </div>
+                            </div>
+
+                            <div class="highlight-box" style="font-size: 11px;">
+                                <strong>Augmentation:</strong> ปรับมุม, ความสว่าง และ Contrast เพื่อทนทานต่อสภาพแสงจริง
+                            </div>
+                        </div>
+
+                        <!-- Right: 10 Visual Food Cards Grid -->
+                        <div class="content-card">
+                            <div class="card-heading" style="margin-bottom: 1px;">
+                                <i class="fa-solid fa-utensils" style="color: #2563eb;"></i> แกลเลอรี 10 เมนูสตรีทฟู้ด (ภาพจริงจาก Dataset)
+                            </div>
+                            <div class="food-gallery-10">
+                                <!-- 1. ผัดกะเพรา -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/kaphrao.jpg" alt="ผัดกะเพรา">
+                                        <span class="food-thumb-num">1</span>
+                                        <span class="food-thumb-badge tag-stir">ผัด</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ผัดกะเพรา</span>
+                                        <span class="food-thumb-name-en">PhatKaphrao</span>
+                                    </div>
+                                </div>
+
+                                <!-- 2. ข้าวหมูทอดกระเทียม -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/moo_tod.jpg" alt="ข้าวหมูทอดกระเทียม">
+                                        <span class="food-thumb-num">2</span>
+                                        <span class="food-thumb-badge tag-stir">ทอด</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">หมูทอดกระเทียม</span>
+                                        <span class="food-thumb-name-en">KhaoMooTod</span>
+                                    </div>
+                                </div>
+
+                                <!-- 3. ผัดคะน้า -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/phat_kana.jpg" alt="ผัดคะน้า">
+                                        <span class="food-thumb-num">3</span>
+                                        <span class="food-thumb-badge tag-stir">ผัด</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ผัดคะน้า</span>
+                                        <span class="food-thumb-name-en">FriedKale</span>
+                                    </div>
+                                </div>
+
+                                <!-- 4. ผัดผักรวมมิตร -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/phat_pak.jpg" alt="ผัดผักรวมมิตร">
+                                        <span class="food-thumb-num">4</span>
+                                        <span class="food-thumb-badge tag-stir">ผัด</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ผัดผักรวม</span>
+                                        <span class="food-thumb-name-en">PadPakRuam</span>
+                                    </div>
+                                </div>
+
+                                <!-- 5. ผัดยอดมะระ -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/yord_mala.jpg" alt="ผัดยอดมะระ">
+                                        <span class="food-thumb-num">5</span>
+                                        <span class="food-thumb-badge tag-stir">ผัด</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ผัดยอดมะระ</span>
+                                        <span class="food-thumb-name-en">PadYordMala</span>
+                                    </div>
+                                </div>
+
+                                <!-- 6. ปูผัดผงกะหรี่ -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/boo_pongali.jpg" alt="ปูผัดผงกะหรี่">
+                                        <span class="food-thumb-num">6</span>
+                                        <span class="food-thumb-badge tag-curry">ผงกะหรี่</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ปูผัดผงกะหรี่</span>
+                                        <span class="food-thumb-name-en">BooPongali</span>
+                                    </div>
+                                </div>
+
+                                <!-- 7. ต้มยำกุ้ง -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/tomyum.jpg" alt="ต้มยำกุ้ง">
+                                        <span class="food-thumb-num">7</span>
+                                        <span class="food-thumb-badge tag-soup">ต้ม/ซุป</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ต้มยำกุ้ง</span>
+                                        <span class="food-thumb-name-en">TomYumGoong</span>
+                                    </div>
+                                </div>
+
+                                <!-- 8. ต้มข่าไก่ -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/tomkha.jpg" alt="ต้มข่าไก่">
+                                        <span class="food-thumb-num">8</span>
+                                        <span class="food-thumb-badge tag-soup">ต้ม/ซุป</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ต้มข่าไก่</span>
+                                        <span class="food-thumb-name-en">TomKhaGai</span>
+                                    </div>
+                                </div>
+
+                                <!-- 9. แกงจืด -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/gaengjued.jpg" alt="แกงจืด">
+                                        <span class="food-thumb-num">9</span>
+                                        <span class="food-thumb-badge tag-soup">แกงจืด</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">แกงจืด</span>
+                                        <span class="food-thumb-name-en">GaengJued</span>
+                                    </div>
+                                </div>
+
+                                <!-- 10. ยำวุ้นเส้น -->
+                                <div class="food-thumb-card">
+                                    <div class="food-thumb-img-wrap">
+                                        <img src="static/presentation_images/yamwoonsen.jpg" alt="ยำวุ้นเส้น">
+                                        <span class="food-thumb-num">10</span>
+                                        <span class="food-thumb-badge tag-spicy">ยำ</span>
+                                    </div>
+                                    <div class="food-thumb-info">
+                                        <span class="food-thumb-name-th">ยำวุ้นเส้น</span>
+                                        <span class="food-thumb-name-en">YamWoonSen</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left"><i class="fa-solid fa-check-double"></i> ครอบคลุมเมนูสตรีทฟู้ดทั้งประเภทผัด ทอด ต้ม แกงจืด และยำ</div>
+                    <div>สไลด์ที่ 3 / 7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SLIDE 4: SYSTEM ARCHITECTURE & 2 PIPELINES
+             =================================================================== -->
+        <div class="slide-wrapper" id="slide-4" data-slide-index="4">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="header-title-group">
+                        <span class="slide-pill"><i class="fa-solid fa-network-wired"></i> System Architecture</span>
+                        <h2 class="slide-title">สถาปัตยกรรมระบบ 2 เสาหลัก (End-to-End Pipeline)</h2>
+                    </div>
+                    <span class="slide-num-badge">04 / 07</span>
+                </div>
+
+                <div class="slide-body" style="flex-direction: column; gap: 10px;">
+                    <!-- 2 Main Pillars -->
+                    <div class="grid-2col">
+                        <!-- Pillar 1 -->
+                        <div class="content-card primary-card">
+                            <div class="card-heading" style="color: #1e3a8a;">
+                                <i class="fa-solid fa-brain"></i> เสาหลักที่ 1: AI Training Pipeline
+                            </div>
+                            <ul class="card-list">
+                                <li><strong>Model Architecture:</strong> YOLOv8 Large (C2f + Decoupled Head) สกัดฟีเจอร์อาหารได้ละเอียด</li>
+                                <li><strong>Input Resolution:</strong> ปรับสเกล <code>224 x 224 pixels</code> เพื่อความเร็วสูงสุดในการ Inference</li>
+                                <li><strong>Platform:</strong> Kaggle Dual GPU (0,1) ได้โมเดล <code>phukhao_thai_food.pt</code> (~72 MB)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="content-card success-card">
+                            <div class="card-heading" style="color: #065f46;">
+                                <i class="fa-solid fa-server"></i> เสาหลักที่ 2: Web Serving & Safety
+                            </div>
+                            <ul class="card-list">
+                                <li><strong>Framework:</strong> Python Flask + Bootstrap 5 + ฟอนต์ Google Kanit</li>
+                                <li><strong>Dual Input Modes:</strong> รองรับการอัปโหลดไฟล์ภาพ และการวาง URL ภาพ</li>
+                                <li><strong>Safety Engine:</strong> ตรวจสอบสารก่อภูมิแพ้ 6 หมวด (กุ้ง, หมู, ไก่, ไข่, ถั่ว, ซอส)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Visual Step-by-Step Flow Pipeline -->
+                    <div class="pipeline-card-grid">
+                        <div class="pipe-step-box">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span class="pipe-step-title">1. Image Input</span>
+                            <span class="pipe-step-desc">อัปโหลดไฟล์หรือวาง URL ภาพ</span>
+                        </div>
+                        <div class="pipe-step-box">
+                            <i class="fa-solid fa-crop-simple"></i>
+                            <span class="pipe-step-title">2. Preprocessing</span>
+                            <span class="pipe-step-desc">สเกล 224x224 px & สุ่ม UUID</span>
+                        </div>
+                        <div class="pipe-step-box">
+                            <i class="fa-solid fa-microchip" style="color: #2563eb;"></i>
+                            <span class="pipe-step-title">3. YOLOv8 Inference</span>
+                            <span class="pipe-step-desc">คำนวณ Softmax & Top-3 Classes</span>
+                        </div>
+                        <div class="pipe-step-box">
+                            <i class="fa-solid fa-shield-heart" style="color: #059669;"></i>
+                            <span class="pipe-step-title">4. Safety & Allergen</span>
+                            <span class="pipe-step-desc">ตรวจเกณฑ์ 75% และเตือนภูมิแพ้</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left"><i class="fa-solid fa-cubes"></i> การเชื่อมต่อไร้รอยต่อระหว่างโมเดล Deep Learning และ Web Application</div>
+                    <div>สไลด์ที่ 4 / 7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SLIDE 5: 75% CONFIDENCE CUTOFF WITH REAL VISUAL SAMPLES
+             =================================================================== -->
+        <div class="slide-wrapper" id="slide-5" data-slide-index="5">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="header-title-group">
+                        <span class="slide-pill" style="color: #d97706;"><i class="fa-solid fa-bullseye"></i> Core Decision Logic</span>
+                        <h2 class="slide-title">หัวใจสำคัญ: กลไกตัดสินใจ Confidence Threshold 75%</h2>
+                    </div>
+                    <span class="slide-num-badge">05 / 07</span>
+                </div>
+
+                <div class="slide-body">
+                    <div class="grid-2col">
+                        <!-- Left: Visual Demo of >75% vs <=75% -->
+                        <div class="content-card">
+                            <div class="card-heading">
+                                <i class="fa-solid fa-scale-balanced" style="color: #2563eb;"></i> การเปรียบเทียบกรณีตัดสินใจจริงของระบบ
+                            </div>
+                            
+                            <div class="threshold-demo-grid">
+                                <!-- Case 1: Accepted (>75%) -->
+                                <div class="demo-case-card accept">
+                                    <div class="demo-case-img">
+                                        <img src="static/presentation_images/tomyum.jpg" alt="ต้มยำกุ้ง">
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <strong style="color: #047857; font-size: 12px;">✅ ภาพอาหารในระบบชัดเจน</strong>
+                                            <span style="background: #10b981; color: white; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;">97.2%</span>
+                                        </div>
+                                        <p style="font-size: 10.5px; color: #065f46; margin-top: 1px;">
+                                            <strong>ผลลัพธ์:</strong> "พบข้อมูล" ➔ แสดง Top-3 เมนูอาหาร + ตรวจสอบส่วนผสมกุ้ง/พริกเผา
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Case 2: Rejected (<=75%) -->
+                                <div class="demo-case-card reject">
+                                    <div class="demo-case-img" style="background: #fee2e2; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-ban" style="font-size: 22px; color: #dc2626;"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <strong style="color: #b91c1c; font-size: 12px;">❌ ภาพไม่ใช่ของกิน / เบลอ</strong>
+                                            <span style="background: #ef4444; color: white; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;">&le; 75.0%</span>
+                                        </div>
+                                        <p style="font-size: 10.5px; color: #991b1b; margin-top: 1px;">
+                                            <strong>ผลลัพธ์:</strong> "ไม่พบข้อมูล" ➔ ปฏิเสธการทำนายทันที ป้องกัน False Positive
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Case 3: Outside 10 classes -->
+                                <div class="demo-case-card" style="background: #fffbeb; border: 1.5px solid #f59e0b;">
+                                    <div class="demo-case-img" style="background: #fef3c7; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-shield-virus" style="font-size: 22px; color: #d97706;"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <strong style="color: #b45309; font-size: 12px;">🛡️ อาหารนอก 10 คลาส</strong>
+                                            <span style="background: #f59e0b; color: white; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;">38.4%</span>
+                                        </div>
+                                        <p style="font-size: 10.5px; color: #92400e; margin-top: 1px;">
+                                            <strong>ผลลัพธ์:</strong> "ไม่พบข้อมูล" ➔ ป้องกันโมเดลเดามั่ว (Hallucination) 100%
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="highlight-box" style="margin-top: auto;">
+                                <strong>มาตรฐาน Health-Critical:</strong> ปฏิเสธภาพดีกว่าให้ข้อมูลที่ผิดพลาดแก่ผู้บริโภค
+                            </div>
+                        </div>
+
+                        <!-- Right: Why 75% Cutoff -->
+                        <div class="content-card warning-card">
+                            <div class="card-heading" style="color: #92400e;">
+                                <i class="fa-solid fa-shield-virus"></i> ทำไมต้องตั้งเกณฑ์เข้มงวดที่ 75%?
+                            </div>
+                            <ul class="card-list" style="font-size: 11.5px; gap: 7px;">
+                                <li><strong>ป้องกัน Model Hallucination:</strong> หากใส่ภาพคน สัตว์ หรือสิ่งของ โมเดลทั่วไปจะพยายามเดา การตัดที่ 75% ช่วยกรองสิ่งเหล่านี้ทิ้งได้ 100%</li>
+                                <li><strong>ความปลอดภัยของผู้บริโภค:</strong> หากทำนายเมนูผิด การแจ้งเตือนสารก่อภูมิแพ้จะผิดพลาดตามไปด้วย เกณฑ์ 75% จึงเป็นด่านคัดกรองความปลอดภัยสูงสุด</li>
+                                <li><strong>Optimal Cutoff Point:</strong> จากการทดลองพบว่า 75% ให้จุดสมดุลที่ดีที่สุดระหว่าง Precision และ Recall ในการใช้งานจริง</li>
+                                <li><strong>ความน่าเชื่อถือระดับมืออาชีพ:</strong> ระบบตอบสนองอย่างโปร่งใส ตรงไปตรงมา และไม่ให้ข้อมูลที่มีความเสี่ยง</li>
+                            </ul>
+                            <div class="highlight-box" style="border-color: #d97706; margin-top: auto;">
+                                <strong>ข้อสรุปเชิงวิศวกรรม:</strong> รักษาความแม่นยำและความน่าเชื่อถือสูงสุดของระบบ AI
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left"><i class="fa-solid fa-certificate"></i> มาตรการป้องกัน False Positive เชิงวิศวกรรมปัญญาประดิษฐ์</div>
+                    <div>สไลด์ที่ 5 / 7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SLIDE 6: WEB FEATURES & SECURITY HIGHLIGHTS
+             =================================================================== -->
+        <div class="slide-wrapper" id="slide-6" data-slide-index="6">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="header-title-group">
+                        <span class="slide-pill"><i class="fa-solid fa-sliders"></i> Features & Usability</span>
+                        <h2 class="slide-title">ฟังก์ชันเด่นของระบบเว็บแอปพลิเคชัน (UX & Security)</h2>
+                    </div>
+                    <span class="slide-num-badge">06 / 07</span>
+                </div>
+
+                <div class="slide-body">
+                    <div class="grid-3col">
+                        <!-- Feature 1 -->
+                        <div class="content-card">
+                            <div class="card-heading">
+                                <i class="fa-solid fa-bolt" style="color: #2563eb;"></i> 1. Quick Links System
+                            </div>
+                            <p style="font-size: 10.5px; color: var(--text-muted);">ระบบบันทึกตัวอย่างภาพสำหรับทดสอบด่วน:</p>
+                            <div style="display: flex; gap: 4px; flex-wrap: wrap; background: #f1f5f9; padding: 5px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                <span style="background: #2563eb; color: white; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 600;"><i class="fa-solid fa-bolt"></i> ต้มยำกุ้ง</span>
+                                <span style="background: #059669; color: white; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 600;"><i class="fa-solid fa-bolt"></i> ผัดกะเพรา</span>
+                                <span style="background: #d97706; color: white; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 600;"><i class="fa-solid fa-bolt"></i> หมูทอด</span>
+                            </div>
+                            <ul class="card-list" style="font-size: 11px; gap: 4px;">
+                                <li>ติ๊ก Checkbox บันทึกลิงก์รูปภาพตัวอย่างที่ทดสอบบ่อย</li>
+                                <li>ระบบสร้างปุ่ม Quick Links ด้านบนทันที</li>
+                                <li>คลิกครั้งเดียวเพื่อทดสอบซ้ำได้ ไม่ต้องคัดลอก URL ใหม่</li>
+                            </ul>
+                            <div class="highlight-box" style="margin-top: auto;">
+                                <strong>ประโยชน์:</strong> เพิ่มความสะดวกในการสาธิตและทดสอบระบบ
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="content-card">
+                            <div class="card-heading">
+                                <i class="fa-solid fa-lock" style="color: #059669;"></i> 2. File & Data Security
+                            </div>
+                            <p style="font-size: 10.5px; color: var(--text-muted);">การจัดการไฟล์ภาพและการป้องกันช่องโหว่:</p>
+                            <div style="background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 9px; padding: 5px 7px; border-radius: 6px; line-height: 1.3;">
+                                <div><i class="fa-solid fa-shield-halved" style="color: #34d399;"></i> <code>secure_filename()</code></div>
+                                <div><i class="fa-solid fa-fingerprint" style="color: #60a5fa;"></i> <code>UUID_a1b2c3d4_food.jpg</code></div>
+                            </div>
+                            <ul class="card-list" style="font-size: 11px; gap: 4px;">
+                                <li>ใช้ <code>secure_filename()</code> ป้องกัน Path Traversal</li>
+                                <li>สร้างรหัสสุ่ม <code>UUID.hex</code> นำหน้าชื่อไฟล์ทุกภาพ</li>
+                                <li>ป้องกันปัญหาชื่อไฟล์ชนกันเมื่อมีผู้ใช้งานพร้อมกัน</li>
+                            </ul>
+                            <div class="highlight-box" style="margin-top: auto; border-color: #059669;">
+                                <strong>ประโยชน์:</strong> รองรับการทำงานแบบ Multi-User มีเสถียรภาพ
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="content-card">
+                            <div class="card-heading">
+                                <i class="fa-solid fa-list-check" style="color: #d97706;"></i> 3. Real-Time JSON Logs
+                            </div>
+                            <p style="font-size: 10.5px; color: var(--text-muted);">ระบบ Audit Trail ตรวจสอบย้อนหลัง:</p>
+                            <div style="background: #0f172a; color: #a7f3d0; font-family: monospace; font-size: 9px; padding: 5px 7px; border-radius: 6px; line-height: 1.3;">
+                                <div><code>{ "time": "17:49", "pred": "TomYum",</code></div>
+                                <div><code>  "conf": "97.2%", "status": "200_OK" }</code></div>
+                            </div>
+                            <ul class="card-list" style="font-size: 11px; gap: 4px;">
+                                <li>บันทึกประวัติทุกกิจกรรมลงในไฟล์ <code>logs.json</code></li>
+                                <li>แสดงผล 10 รายการล่าสุดบนหน้าเว็บทันที</li>
+                                <li>ตรวจสอบย้อนหลัง (Audit Trail) ได้อย่างโปร่งใส</li>
+                            </ul>
+                            <div class="highlight-box" style="margin-top: auto; border-color: #d97706;">
+                                <strong>ประโยชน์:</strong> ง่ายต่อการ Debug และตรวจสอบเซิร์ฟเวอร์
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left"><i class="fa-solid fa-user-check"></i> ออกแบบโดยคำนึงถึงประสบการณ์ผู้ใช้งาน (UX/UI) และความปลอดภัยของข้อมูล</div>
+                    <div>สไลด์ที่ 6 / 7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             SLIDE 7: CONCLUSION & FUTURE ROADMAP
+             =================================================================== -->
+        <div class="slide-wrapper" id="slide-7" data-slide-index="7">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="header-title-group">
+                        <span class="slide-pill" style="color: #059669;"><i class="fa-solid fa-flag-checkered"></i> Summary & Next Steps</span>
+                        <h2 class="slide-title">สรุปผลสัมฤทธิ์ของโครงงาน และแนวทางพัฒนาต่อยอด</h2>
+                    </div>
+                    <span class="slide-num-badge">07 / 07</span>
+                </div>
+
+                <div class="slide-body">
+                    <div class="grid-2col">
+                        <!-- Left: Achievements -->
+                        <div class="content-card success-card">
+                            <div class="card-heading" style="color: #065f46;">
+                                <i class="fa-solid fa-trophy"></i> สรุปผลสัมฤทธิ์ของโครงงาน (Key Achievements)
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 6px; margin: 3px 0;">
+                                <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #065f46; font-size: 11.5px;"><i class="fa-solid fa-check-circle" style="color: #10b981;"></i> ความแม่นยำและประสิทธิภาพสูง</strong>
+                                    <p style="font-size: 10px; color: #047857; margin-top: 1px;">โมเดล YOLOv8 Large จำแนก 10 เมนูอาหารไทยได้แม่นยำสูง แม้หน้าตาคล้ายกัน</p>
+                                </div>
+                                <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #065f46; font-size: 11.5px;"><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> ระบบความปลอดภัย 75% Cutoff</strong>
+                                    <p style="font-size: 10px; color: #047857; margin-top: 1px;">ป้องกัน False Positive และ Model Hallucination ได้ 100% ปกป้องผู้แพ้อาหาร</p>
+                                </div>
+                                <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #065f46; font-size: 11.5px;"><i class="fa-solid fa-server" style="color: #10b981;"></i> เว็บแอปพลิเคชัน Flask สมบูรณ์แบบ</strong>
+                                    <p style="font-size: 10px; color: #047857; margin-top: 1px;">เชื่อมต่อระบบ Allergen Engine, Quick Links, UUID Security และ Logs ครบวงจร</p>
+                                </div>
+                                <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #065f46; font-size: 11.5px;"><i class="fa-solid fa-bolt" style="color: #10b981;"></i> ตอบสนองแบบ Real-Time</strong>
+                                    <p style="font-size: 10px; color: #047857; margin-top: 1px;">รองรับทั้งการอัปโหลดไฟล์ภาพ และการดึงภาพจาก URL ประมวลผลในระดับมิลลิวินาที</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Future Enhancements -->
+                        <div class="content-card primary-card">
+                            <div class="card-heading" style="color: #1e3a8a;">
+                                <i class="fa-solid fa-rocket"></i> แนวทางพัฒนาต่อยอดในอนาคต (Future Work)
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 6px; margin: 3px 0;">
+                                <div style="background: #ffffff; border: 1px solid #bae6fd; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #1e3a8a; font-size: 11.5px;"><i class="fa-solid fa-database" style="color: #0284c7;"></i> Phase 1: ขยายชุดข้อมูล (50 - 100 เมนู)</strong>
+                                    <p style="font-size: 10px; color: #0369a1; margin-top: 1px;">ขยายหมวดหมู่อาหารไทยภาคเหนือ ใต้ อีสาน และของหวานโบราณ</p>
+                                </div>
+                                <div style="background: #ffffff; border: 1px solid #bae6fd; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #1e3a8a; font-size: 11.5px;"><i class="fa-solid fa-mobile-screen-button" style="color: #0284c7;"></i> Phase 2: โมบายล์แอป & Live Camera</strong>
+                                    <p style="font-size: 10px; color: #0369a1; margin-top: 1px;">พัฒนา Mobile App / LINE Bot สแกนกล้องสด Real-time หน้าโต๊ะอาหาร</p>
+                                </div>
+                                <div style="background: #ffffff; border: 1px solid #bae6fd; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #1e3a8a; font-size: 11.5px;"><i class="fa-solid fa-heart-pulse" style="color: #0284c7;"></i> Phase 3: คำนวณแคลอรีและสารอาหาร</strong>
+                                    <p style="font-size: 10px; color: #0369a1; margin-top: 1px;">ระบบ Nutrition & Calorie Estimation สำหรับสายสุขภาพและผู้ควบคุมน้ำหนัก</p>
+                                </div>
+                                <div style="background: #ffffff; border: 1px solid #bae6fd; border-radius: 6px; padding: 5px 8px;">
+                                    <strong style="color: #1e3a8a; font-size: 11.5px;"><i class="fa-solid fa-language" style="color: #0284c7;"></i> Phase 4: ระบบแปลภาษาพหุวัฒนธรรม</strong>
+                                    <p style="font-size: 10px; color: #0369a1; margin-top: 1px;">รองรับคำอธิบายภาษาจีน อังกฤษ ญี่ปุ่น รัสเซีย เพื่อบริการนักท่องเที่ยวนานาชาติ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-footer">
+                    <div class="footer-left">
+                        <strong style="color: #1e3a8a;"><i class="fa-solid fa-heart"></i> ขอขอบพระคุณคณะกรรมการทุกท่าน / ยินดีรับฟังข้อเสนอแนะและตอบข้อซักถามครับ</strong>
+                    </div>
+                    <div>สไลด์ที่ 7 / 7</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FLOATING SLIDE NAVIGATOR (FOR SINGLE VIEW MODE) -->
+    <div class="slide-navigator-bar no-print" id="slideNavigator">
+        <button class="nav-arrow-btn" id="prevBtn" onclick="changeSlide(-1)" title="สไลด์ก่อนหน้า (←)">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <span class="slide-counter-txt" id="slideIndicator">1 / 7</span>
+        <button class="nav-arrow-btn" id="nextBtn" onclick="changeSlide(1)" title="สไลด์ถัดไป (→)">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="nav-arrow-btn" onclick="toggleFullscreen()" title="โหมดเต็มหน้าจอ (F11)">
+            <i class="fa-solid fa-expand"></i>
+        </button>
+    </div>
+
+    <!-- FLOATING SPEAKER NOTES DRAWER -->
+    <div class="speaker-drawer no-print" id="speakerDrawer">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <i class="fa-solid fa-microphone"></i> บทพูดนำเสนอหน้าห้อง (Speaker Script) - <span id="speakerSlideTitle">สไลด์ที่ 1</span>
+            </div>
+            <button class="drawer-close" onclick="toggleSpeakerNotes()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="speaker-script-content" id="speakerScriptBox">
+            <!-- Script will be injected dynamically -->
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Total slides
+        const totalSlides = 7;
+        let currentSlide = 1;
+        let currentMode = 'single'; // 'single' or 'all'
+
+        // Speaker scripts for each slide
+        const speakerScripts = {
+            1: {
+                title: "สไลด์ที่ 1: หน้าปกและที่มาของปัญหา (00:00 - 00:45)",
+                script: `<blockquote>"กราบเรียนท่านอาจารย์และสวัสดีเพื่อนๆ ทุกคนครับ วันนี้กลุ่มกระผมขอเสนอนำเสนอโครงงาน <strong>'ระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิดด้วย YOLOv8 ผ่านเว็บแอปพลิเคชัน Flask'</strong> ครับ<br><br>
+                จุดเริ่มต้นของโครงงานนี้ เกิดจากปัญหาที่ว่าอาหารไทยมีเอกลักษณ์และหน้าตาคล้ายกันหลายเมนูครับ สำหรับนักท่องเที่ยวหรือผู้มีประวัติแพ้อาหาร หากเห็นจานอาหารแต่ไม่รู้ชื่อเมนู ก็จะไม่สามารถค้นหาข้อมูลวัตถุดิบได้ กลุ่มเราจึงพัฒนา AI ที่ช่วยให้ผู้ใช้เพียงแค่ 'อัปโหลดรูปภาพ' ระบบก็จะบอกชื่อเมนู Top-3 และความน่าจะเป็นให้ทันทีแบบเรียลไทม์ครับ"</blockquote>
+                <div class="tip-box">💡 <strong>ทริคการพูด:</strong> ยิ้ม ไหว้ทักทายอาจารย์ด้วยความมั่นใจ และชี้ไปที่ภาพอาหารตัวอย่างมุมขวาของสไลด์ที่ระบบสามารถตรวจจับได้แม่นยำ</div>`
+            },
+            2: {
+                title: "สไลด์ที่ 2: ที่มา ความสำคัญ และแนวทางแก้ปัญหา (00:45 - 01:20)",
+                script: `<blockquote>"ปัญหาหลักที่เราพบมี 2 ด้านสำคัญครับ:<br>
+                1. <strong>ปัญหาความคล้ายคลึงของเมนู:</strong> ดังรูปตัวอย่างที่เห็นบนสไลด์ ผัดคะน้า ผัดผักรวม และผัดยอดมะระ ทั้ง 3 จานนี้เป็นผัดผักสีเขียวที่มีหน้าตาคล้ายกันมาก มองด้วยตาเปล่าแยกยาก<br>
+                2. <strong>ความเสี่ยงต่อสุขภาพ:</strong> อาหารไทยมักมีส่วนผสมแฝง เช่น กุ้ง ถั่ว หรือน้ำปลา หากผู้แพ้อาหารไม่ทราบชื่อเมนู จะค้นหาวัตถุดิบเพื่อระวังตัวไม่ได้เลย<br><br>
+                โซลูชันของเราจึงเป็นการใช้ AI วิเคราะห์ภาพถ่าย เพื่อระบุเมนู Top-3 พร้อมจับคู่วัตถุดิบเตือนสารก่อภูมิแพ้ในทันทีครับ"</blockquote>
+                <div class="tip-box">💡 <strong>ทริคการพูด:</strong> ชี้ให้เห็นรูปผัดผัก 3 รูปเปรียบเทียบกัน กรรมการจะเห็นภาพ Pain Point ทันที</div>`
+            },
+            3: {
+                title: "สไลด์ที่ 3: ชุดข้อมูล TH-FOOD-50 และ 10 เมนูอาหาร (01:20 - 01:50)",
+                script: `<blockquote>"ในส่วนของขอบเขตข้อมูล เราได้คัดเลือก <strong>10 เมนูสตรีทฟู้ดยอดนิยม</strong> จากชุดข้อมูลมาตรฐาน TH-FOOD-50 ครับ ดังที่แสดงในแกลเลอรีภาพถ่ายจริงบนสไลด์<br>
+                ครอบคลุมทั้งเมนูผัด ทอด ต้ม แกงจืด และยำ มีจำนวนภาพรวมทั้งสิ้น <strong>3,514 ภาพ</strong> โดยแบ่งเป็น Train 80% (2,811 ภาพ) และ Test 20% (703 ภาพ) พร้อมทำ Data Augmentation ปรับความสว่างและมุมกล้อง เพื่อให้โมเดลทนทานต่อสภาพแสงในร้านอาหารจริงครับ"</blockquote>
+                <div class="tip-box">💡 <strong>ทริคการพูด:</strong> ชี้ไปที่แกลเลอรี 10 เมนูอาหาร แสดงถึงความหลากหลายของคลาสที่โมเดลรองรับ</div>`
+            },
+            4: {
+                title: "สไลด์ที่ 4: สถาปัตยกรรมระบบ 2 เสาหลัก (01:50 - 02:30)",
+                script: `<blockquote>"สถาปัตยกรรมระบบของเราแบ่งเป็น 2 เสาหลักที่เชื่อมต่อกันสมบูรณ์ครับ:<br>
+                <strong>เสาแรก AI Pipeline:</strong> เราเลือกใช้ YOLOv8 Large ปรับขนาดภาพที่ 224x224 พิกเซล และเทรนบน Kaggle Multi-GPU จนได้ไฟล์น้ำหนักที่ดีที่สุด phukhao_thai_food.pt ซึ่งมีจุดเด่นคือประมวลผลเร็วในระดับมิลลิวินาที<br>
+                <strong>เสาสอง Web Serving Pipeline:</strong> พัฒนาด้วย Python Flask เชื่อมต่อระบบ Dual Input รองรับทั้งไฟล์และ URL พร้อมฟังก์ชันตรวจจับสารก่อภูมิแพ้ 6 กลุ่มเสี่ยงครับ"</blockquote>
+                <div class="tip-box">💡 <strong>ทริคการพูด:</strong> อธิบาย Pipeline 4 ขั้นตอนด้านล่างให้เห็นภาพการไหลของข้อมูลตั้งแต่ Upload จนถึงแจ้งผลลัพธ์</div>`
+            },
+            5: {
+                title: "สไลด์ที่ 5: นวัตกรรมเกณฑ์ตัดสินใจ Confidence 75% (02:30 - 03:15) [จุดไฮไลท์สำคัญ!]",
+                script: `<blockquote>"หัวใจสำคัญและนวัตกรรมเชิงวิศวกรรมของระบบเรา คือ <strong>กลไกการตัดสินใจความเชื่อมั่นที่ 75%</strong> ครับ<br><br>
+                ในระบบ Deep Learning ทั่วไป หากผู้ใช้อัปโหลดภาพคน สัตว์ หรือภาพสิ่งของ โมเดลจะพยายามเดาว่าเป็นอาหาร ซึ่งอันตรายมาก เราจึงวางเงื่อนไขว่า:<br>
+                • ถ้าค่าความมั่นใจอันดับ 1 <strong>มากกว่า 75%</strong> เช่น ภาพต้มยำกุ้งที่ตรวจจับได้ 97.2% ระบบจะรายงานผลและเตือนสารก่อภูมิแพ้ทันที<br>
+                • แต่ถ้าค่าความมั่นใจ <strong>น้อยกว่าหรือเท่ากับ 75%</strong> หรือเป็นภาพที่ไม่ใช่อาหาร ระบบจะปฏิเสธการทำนายทันที และแจ้งว่า 'ไม่พบข้อมูล'<br><br>
+                กลไกนี้ทำให้ระบบมีความน่าเชื่อถือ ป้องกัน False Positive และคุ้มครองความปลอดภัยของผู้บริโภคครับ"</blockquote>
+                <div class="tip-box">🌟 <strong>จุดเน้นพิเศษ:</strong> เปรียบเทียบการ์ดสีเขียว (ผ่านเกณฑ์) กับการ์ดสีแดง (ไม่ผ่านเกณฑ์) ให้กรรมการเห็นภาพชัดเจน</div>`
+            },
+            6: {
+                title: "สไลด์ที่ 6: ฟังก์ชันเด่นของระบบเว็บแอปพลิเคชัน (03:15 - 03:50)",
+                script: `<blockquote>"ในส่วนของเว็บแอปพลิเคชัน เราได้ออกแบบโดยคำนึงถึง UX และความปลอดภัย 3 ด้านหลักครับ:<br>
+                1. <strong>Quick Links:</strong> ติ๊กบันทึกลิงก์ภาพที่ทดสอบบ่อย เป็นปุ่มลัดด้านบน กดทดสอบซ้ำได้ทันทีในคลิกเดียว<br>
+                2. <strong>File Security:</strong> ใช้ secure_filename ร่วมกับการสุ่มรหัส UUID นำหน้าชื่อไฟล์ ทำให้ไม่มีปัญหาไฟล์ซ้ำแม้มีผู้ใช้พร้อมกัน<br>
+                3. <strong>Activity Logs:</strong> บันทึกประวัติทุกขั้นตอนลง logs.json แบบเรียลไทม์ และโชว์ 10 รายการล่าสุดบนหน้าเว็บ ช่วยในการ Audit ระบบได้อย่างโปร่งใสครับ"</blockquote>
+                <div class="tip-box">💡 <strong>ทริคการพูด:</strong> เน้นย้ำเรื่องความปลอดภัยและสถาปัตยกรรมซอฟต์แวร์ที่ได้มาตรฐาน</div>`
+            },
+            7: {
+                title: "สไลด์ที่ 7: สรุปผลสัมฤทธิ์และแนวทางต่อยอด (03:50 - 04:15)",
+                script: `<blockquote>"สรุปผลการดำเนินงาน โครงงานนี้ประสบความสำเร็จในการสร้างระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิดที่มีความแม่นยำสูง ตอบสนองได้รวดเร็ว และปลอดภัยด้วยเกณฑ์ 75% ครับ<br><br>
+                ในอนาคต สามารถขยายต่อยอดเป็น 50-100 เมนู พัฒนาเป็นโมบายล์แอปพลิเคชัน และเพิ่มระบบคำนวณแคลอรีสำหรับสายสุขภาพได้ครับ<br><br>
+                กลุ่มกระผมขอจบการนำเสนอเพียงเท่านี้ ขอขอบพระคุณคณะกรรมการทุกท่าน และยินดีรับฟังข้อเสนอแนะและตอบข้อซักถามครับ"</blockquote>
+                <div class="tip-box">💡 <strong>ทริคการพูด:</strong> กล่าวขอบคุณอย่างสุภาพ และเปิดเวทีรับคำถามอย่างมั่นใจ</div>`
+            }
+        };
+
+        // Initialize
+        function updateSlideView() {
+            if (currentMode === 'single') {
+                document.body.classList.add('presentation-mode');
+                document.querySelectorAll('.slide-wrapper').forEach((el, index) => {
+                    if (index + 1 === currentSlide) {
+                        el.classList.add('active-slide');
+                    } else {
+                        el.classList.remove('active-slide');
+                    }
+                });
+                document.getElementById('slideNavigator').style.display = 'flex';
+                document.getElementById('slideIndicator').innerText = `${currentSlide} / ${totalSlides}`;
+                document.getElementById('prevBtn').disabled = (currentSlide === 1);
+                document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+            } else {
+                document.body.classList.remove('presentation-mode');
+                document.querySelectorAll('.slide-wrapper').forEach(el => {
+                    el.classList.add('active-slide');
+                });
+                document.getElementById('slideNavigator').style.display = 'none';
+            }
+
+            // Update speaker notes content
+            const noteData = speakerScripts[currentSlide] || speakerScripts[1];
+            document.getElementById('speakerSlideTitle').innerText = `สไลด์ที่ ${currentSlide}`;
+            document.getElementById('speakerScriptBox').innerHTML = `
+                <div style="font-weight: 600; color: #60a5fa; margin-bottom: 4px;">${noteData.title}</div>
+                ${noteData.script}
+            `;
+        }
+
+        function changeSlide(direction) {
+            const next = currentSlide + direction;
+            if (next >= 1 && next <= totalSlides) {
+                currentSlide = next;
+                updateSlideView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function setViewMode(mode) {
+            currentMode = mode;
+            if (mode === 'single') {
+                document.getElementById('btnModeSingle').classList.add('active');
+                document.getElementById('btnModeAll').classList.remove('active');
+            } else {
+                document.getElementById('btnModeSingle').classList.remove('active');
+                document.getElementById('btnModeAll').classList.add('active');
+            }
+            updateSlideView();
+        }
+
+        function toggleSpeakerNotes() {
+            const drawer = document.getElementById('speakerDrawer');
+            drawer.classList.toggle('open');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(err);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Keyboard Navigation (Arrow Keys, Space, etc.)
+        window.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+                e.preventDefault();
+                changeSlide(-1);
+            } else if (e.key === 'Home') {
+                currentSlide = 1;
+                updateSlideView();
+            } else if (e.key === 'End') {
+                currentSlide = totalSlides;
+                updateSlideView();
+            } else if (e.key.toLowerCase() === 's') {
+                toggleSpeakerNotes();
+            } else if (e.key.toLowerCase() === 'f') {
+                toggleFullscreen();
+            }
+        });
+
+        // Direct PDF Export using html2pdf.js
+        function exportToPdfDirect() {
+            const previousMode = currentMode;
+            setViewMode('all');
+
+            const opt = {
+                margin: 0,
+                filename: 'สไลด์นำเสนอ_ThaiFood_YOLOv8_Visual.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            };
+
+            const element = document.getElementById('presentationContainer');
+            
+            const originalBtn = event.currentTarget;
+            const originalText = originalBtn.innerHTML;
+            originalBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังสร้าง PDF...';
+            originalBtn.disabled = true;
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                originalBtn.innerHTML = originalText;
+                originalBtn.disabled = false;
+                setViewMode(previousMode);
+            }).catch(err => {
+                console.error(err);
+                alert('เกิดข้อผิดพลาดในการสร้างไฟล์ PDF อัตโนมัติ กรุณาใช้ปุ่ม "พิมพ์ / บันทึก PDF" แทนครับ');
+                originalBtn.innerHTML = originalText;
+                originalBtn.disabled = false;
+                setViewMode(previousMode);
+            });
+        }
+
+        // Run on load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSlideView();
+        });
+    </script>
+</body>
+</html>

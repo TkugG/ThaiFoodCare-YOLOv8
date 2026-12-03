@@ -1,0 +1,12 @@
+- ใช้สร้างการ Train โมเดล
+"สร้าง Python Train YOLOv8 Large โดยที่ใช้ Dataset
+จากแฟ้มข้อมูล TH-FOOD-50 แล้วก็คัดเอาเฉพาะ 10 คลาสที่ 
+กำหนดในไฟล์ Street-Food-ในโมเดล.txt โดยใช้ GPU 2 ตัว (0,1) บน Kaggle"
+
+- ใช้เจนหน้าเว็บ สำหรับทดสอบโมเดล:
+"สร้าง Python App
+สำหรับรันโมเดล YOLOv8 โดยใช้การ Upload และ Custom URL Image ที่สามารถบันทึก ลิงก์เป็นปุ่มกด Quick Link ได้ถ้าหากว่าเรา Checkbox ต้องการให้บันทึก และทำให้มีการเก็บ Log 
+Theme ต้องเป็นสีขาว ทำผ่าน Bootstrap 5 มีไอคอน Font Awesome ใช้ Font Google Kanit บอกชื่อ Classes ว่ามีอาหารอะไรบ้าง ไม่ต้องใช้ข้อมูลจากโฟลเดอร์ _OLD"
+
+
+"

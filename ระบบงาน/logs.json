@@ -1,0 +1,972 @@
+[
+    {
+        "timestamp": "2026-07-14 13:00:09",
+        "action": "Upload File",
+        "details": "Uploaded file: images (1).jpg"
+    },
+    {
+        "timestamp": "2026-07-14 13:00:12",
+        "action": "Error",
+        "details": "Prediction failed: 'NoneType' object is not iterable"
+    },
+    {
+        "timestamp": "2026-07-14 13:01:16",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:01:17",
+        "action": "Error",
+        "details": "Prediction failed: 'NoneType' object is not iterable"
+    },
+    {
+        "timestamp": "2026-07-14 13:01:36",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:01:37",
+        "action": "Error",
+        "details": "Prediction failed: 'NoneType' object is not iterable"
+    },
+    {
+        "timestamp": "2026-07-14 13:07:59",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:08:00",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดคะน้า (100.0%), 🔹 ผัดผักรวมมิตร (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:09",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:09",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:10",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดคะน้า (100.0%), 🔹 ผัดผักรวมมิตร (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:45",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:45",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (99.9%), 🔹 ปูผัดผงกะหรี่ (0.0%), 🔹 ผัดคะน้า (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:52",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:52",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:09:52",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (99.9%), 🔹 ปูผัดผงกะหรี่ (0.0%), 🔹 ผัดคะน้า (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:13",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:13",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ปูผัดผงกะหรี่ (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:21",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:22",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:22",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ปูผัดผงกะหรี่ (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:48",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:49",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ปูผัดผงกะหรี่ (100.0%), 🔹 ข้าวหมูทอดกระเทียม (0.0%), 🔹 ผัดกะเพรา (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:55",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:55",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:10:55",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ปูผัดผงกะหรี่ (100.0%), 🔹 ข้าวหมูทอดกระเทียม (0.0%), 🔹 ผัดกะเพรา (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:22",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:23",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดผักรวมมิตร (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ยำวุ้นเส้น (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:28",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:28",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:29",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดผักรวมมิตร (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ยำวุ้นเส้น (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:50",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:50",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดยอดมะระ (99.9%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:56",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:57",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:11:57",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดยอดมะระ (99.9%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:12:36",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:12:37",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มข่าไก่ (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดกะเพรา (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:12:41",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:12:42",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:12:42",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มข่าไก่ (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดกะเพรา (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:07",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:07",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:12",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:12",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:13",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:39",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:40",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:13:40",
+        "action": "Prediction",
+        "details": "Detected: 🏆 แกงจืด (100.0%), 🔹 ต้มข่าไก่ (0.0%), 🔹 ยำวุ้นเส้น (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:14:07",
+        "action": "Quick Link",
+        "details": "Saved URL as Quick Link"
+    },
+    {
+        "timestamp": "2026-07-14 13:14:07",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:14:07",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (100.0%), 🔹 ผัดกะเพรา (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:29:31",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:29:32",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มข่าไก่ (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดกะเพรา (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:29:43",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-07-14 13:29:43",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-07-14 13:31:32",
+        "action": "Upload File",
+        "details": "Uploaded file: f.jpg"
+    },
+    {
+        "timestamp": "2026-07-14 13:31:32",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดยอดมะระ (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-05 03:40:30",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-05 03:40:31",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดคะน้า (100.0%), 🔹 ผัดผักรวมมิตร (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-05 03:40:46",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-05 03:40:47",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (100.0%), 🔹 ผัดกะเพรา (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-16 20:10:37",
+        "action": "Upload File",
+        "details": "Uploaded file: f.jpg"
+    },
+    {
+        "timestamp": "2026-08-16 20:10:38",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดยอดมะระ (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-16 20:11:35",
+        "action": "Upload File",
+        "details": "Uploaded file: 3.3-2-1024x640.png"
+    },
+    {
+        "timestamp": "2026-08-16 20:11:36",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มข่าไก่ (100.0%), 🔹 ผัดผักรวมมิตร (0.0%), 🔹 ยำวุ้นเส้น (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-16 20:13:12",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-16 20:13:13",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ปูผัดผงกะหรี่ (100.0%), 🔹 ผัดกะเพรา (0.0%), 🔹 แกงจืด (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-16 20:14:13",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-16 20:14:13",
+        "action": "Prediction",
+        "details": "Detected: 🏆 แกงจืด (28.3%), 🔹 ผัดผักรวมมิตร (24.9%), 🔹 ต้มข่าไก่ (11.9%)"
+    },
+    {
+        "timestamp": "2026-08-16 20:23:24",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-16 20:23:24",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (52.4%), 🔹 แกงจืด (17.8%), 🔹 ต้มข่าไก่ (12.1%)"
+    },
+    {
+        "timestamp": "2026-08-16 20:24:35",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-16 20:24:35",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (93.4%), 🔹 ผัดกะเพรา (6.5%), 🔹 ปูผัดผงกะหรี่ (0.1%)"
+    },
+    {
+        "timestamp": "2026-08-17 10:29:51",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-17 10:29:52",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (52.4%), 🔹 แกงจืด (17.8%), 🔹 ต้มข่าไก่ (12.1%)"
+    },
+    {
+        "timestamp": "2026-08-17 10:36:02",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-17 10:36:04",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ปูผัดผงกะหรี่ (18.7%), 🔹 ต้มข่าไก่ (15.4%), 🔹 ผัดผักรวมมิตร (14.7%)"
+    },
+    {
+        "timestamp": "2026-08-17 10:36:49",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-17 10:36:49",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (68.4%), 🔹 ปูผัดผงกะหรี่ (10.3%), 🔹 ข้าวหมูทอดกระเทียม (8.2%)"
+    },
+    {
+        "timestamp": "2026-08-18 12:46:35",
+        "action": "Upload File",
+        "details": "Uploaded file: f.jpg"
+    },
+    {
+        "timestamp": "2026-08-18 12:46:36",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดยอดมะระ (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-18 12:47:24",
+        "action": "Upload File",
+        "details": "Uploaded file: 3.3-2-1024x640.png"
+    },
+    {
+        "timestamp": "2026-08-18 12:47:24",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มข่าไก่ (100.0%), 🔹 ผัดผักรวมมิตร (0.0%), 🔹 ยำวุ้นเส้น (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-24 14:13:48",
+        "action": "Upload File",
+        "details": "Uploaded file: f.jpg"
+    },
+    {
+        "timestamp": "2026-08-24 14:13:49",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดยอดมะระ (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-25 15:20:36",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-08-25 15:20:38",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (74.5%), 🔹 ต้มยำกุ้ง (14.1%), 🔹 ผัดผักรวมมิตร (10.5%)"
+    },
+    {
+        "timestamp": "2026-08-27 14:58:41",
+        "action": "Upload File",
+        "details": "Uploaded file: f.jpg"
+    },
+    {
+        "timestamp": "2026-08-27 14:58:42",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดยอดมะระ (0.0%)"
+    },
+    {
+        "timestamp": "2026-08-27 14:59:19",
+        "action": "Upload File",
+        "details": "Uploaded file: 3.3-2-1024x640.png"
+    },
+    {
+        "timestamp": "2026-08-27 14:59:19",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มข่าไก่ (100.0%), 🔹 ผัดผักรวมมิตร (0.0%), 🔹 ยำวุ้นเส้น (0.0%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:14:43",
+        "action": "Upload File",
+        "details": "Uploaded file: 771bb51ec7f447e5ac1b9989c68b5771.jpg"
+    },
+    {
+        "timestamp": "2026-09-22 14:14:44",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (96.4%), 🔹 ผัดคะน้า (3.2%), 🔹 ยำวุ้นเส้น (0.1%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:15:21",
+        "action": "Upload File",
+        "details": "Uploaded file: Untitled-612.jpg"
+    },
+    {
+        "timestamp": "2026-09-22 14:15:22",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:20:56",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:20:57",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดคะน้า (58.1%), 🔹 ผัดยอดมะระ (28.3%), 🔹 ผัดผักรวมมิตร (8.4%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:27:16",
+        "action": "Upload File",
+        "details": "Uploaded file: blank.jpg"
+    },
+    {
+        "timestamp": "2026-09-22 14:27:17",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 16.2% <= 75%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:27:24",
+        "action": "Upload File",
+        "details": "Uploaded file: kaphrao.jpg"
+    },
+    {
+        "timestamp": "2026-09-22 14:27:25",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (99.9%), 🔹 ข้าวหมูทอดกระเทียม (0.1%), 🔹 ผัดคะน้า (0.0%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:27:49",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:27:50",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 58.1% <= 75%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:28:24",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:28:24",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 52.4% <= 75%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:29:01",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:29:01",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 26.9% <= 75%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:29:27",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:29:28",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (84.5%), 🔹 ปูผัดผงกะหรี่ (12.2%), 🔹 ข้าวหมูทอดกระเทียม (0.7%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:29:48",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:29:49",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (85.5%), 🔹 ข้าวหมูทอดกระเทียม (8.8%), 🔹 ผัดกะเพรา (2.3%)"
+    },
+    {
+        "timestamp": "2026-09-22 14:30:15",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-09-22 14:30:16",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 65.3% <= 75%)"
+    },
+    {
+        "timestamp": "2026-10-05 09:41:20",
+        "action": "Upload File",
+        "details": "Uploaded file: test_food.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 09:41:21",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 09:41:21",
+        "action": "Allergy Warning",
+        "details": "Allergen found in ต้มยำกุ้ง: กุ้งแม่น้ำหรือกุ้งสด"
+    },
+    {
+        "timestamp": "2026-10-05 09:41:36",
+        "action": "Upload File",
+        "details": "Uploaded file: test_safe.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 09:41:36",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 09:46:32",
+        "action": "Upload File",
+        "details": "Uploaded file: test_food.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 09:46:33",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 09:46:33",
+        "action": "Allergy Warning",
+        "details": "Allergen found in ต้มยำกุ้ง: กุ้งแม่น้ำหรือกุ้งสด"
+    },
+    {
+        "timestamp": "2026-10-05 09:51:32",
+        "action": "Upload File",
+        "details": "Uploaded file: ChatGPT Image 19 มิ.ย. 2569 15_23_31.png"
+    },
+    {
+        "timestamp": "2026-10-05 09:51:34",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (99.8%), 🔹 ผัดยอดมะระ (0.1%), 🔹 ปูผัดผงกะหรี่ (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-05 09:53:25",
+        "action": "Upload File",
+        "details": "Uploaded file: test_food.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 09:53:25",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 09:53:25",
+        "action": "Allergy Warning",
+        "details": "Allergen found in ต้มยำกุ้ง: กุ้งแม่น้ำหรือกุ้งสด"
+    },
+    {
+        "timestamp": "2026-10-05 09:58:26",
+        "action": "Upload File",
+        "details": "Uploaded file: download.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 09:58:27",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (93.0%), 🔹 ปูผัดผงกะหรี่ (6.3%), 🔹 ผัดยอดมะระ (0.3%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:00:42",
+        "action": "Upload File",
+        "details": "Uploaded file: test_food.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:00:42",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:00:42",
+        "action": "Allergy Warning",
+        "details": "Allergen found in ต้มยำกุ้ง: กุ้งแม่น้ำหรือกุ้งสด"
+    },
+    {
+        "timestamp": "2026-10-05 10:07:48",
+        "action": "Upload File",
+        "details": "Uploaded file: Untitled-612.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:07:48",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:11:53",
+        "action": "Upload File",
+        "details": "Uploaded file: f.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:11:54",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดคะน้า (0.0%), 🔹 ผัดยอดมะระ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:12:01",
+        "action": "Upload File",
+        "details": "Uploaded file: test_food.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:12:01",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:12:01",
+        "action": "Allergy Warning",
+        "details": "Allergen found in ต้มยำกุ้ง: กุ้งแม่น้ำหรือกุ้งสด"
+    },
+    {
+        "timestamp": "2026-10-05 10:21:14",
+        "action": "Upload File",
+        "details": "Uploaded file: 8594db67a3694154baefd8b2770b5ca0.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:21:14",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:21:42",
+        "action": "Upload File",
+        "details": "Uploaded file: images (1).jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:21:42",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (99.8%), 🔹 ผัดกะเพรา (0.1%), 🔹 ยำวุ้นเส้น (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:21:46",
+        "action": "Upload File",
+        "details": "Uploaded file: 8594db67a3694154baefd8b2770b5ca0.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:21:47",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:24:11",
+        "action": "Upload File",
+        "details": "Uploaded file: 8594db67a3694154baefd8b2770b5ca0.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:24:11",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:24:54",
+        "action": "Upload File",
+        "details": "Uploaded file: 8594db67a3694154baefd8b2770b5ca0.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:24:54",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:28:36",
+        "action": "Upload File",
+        "details": "Uploaded file: ChatGPT Image 19 มิ.ย. 2569 14_45_39.png"
+    },
+    {
+        "timestamp": "2026-10-05 10:28:37",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (100.0%), 🔹 ผัดยอดมะระ (0.0%), 🔹 ผัดคะน้า (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:31:42",
+        "action": "Upload File",
+        "details": "Uploaded file: 8594db67a3694154baefd8b2770b5ca0.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:31:42",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 ยำวุ้นเส้น (0.0%), 🔹 ต้มข่าไก่ (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:34:08",
+        "action": "Upload File",
+        "details": "Uploaded file: images (1).jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:34:09",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (99.8%), 🔹 ผัดกะเพรา (0.1%), 🔹 ยำวุ้นเส้น (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:49:15",
+        "action": "Upload File",
+        "details": "Uploaded file: images (1).jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:49:15",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (99.8%), 🔹 ผัดกะเพรา (0.1%), 🔹 ยำวุ้นเส้น (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:49:28",
+        "action": "Upload File",
+        "details": "Uploaded file: 721841017_1290365903312333_5360810189291748787_n.jpg"
+    },
+    {
+        "timestamp": "2026-10-05 10:49:28",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 58.5% <= 75%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:49:56",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-05 10:49:56",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 18.7% <= 75%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:50:38",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-05 10:50:39",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 65.3% <= 75%)"
+    },
+    {
+        "timestamp": "2026-10-05 10:51:01",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-05 10:51:01",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 49.0% <= 75%)"
+    },
+    {
+        "timestamp": "2026-10-07 14:13:45",
+        "action": "Upload File",
+        "details": "Uploaded file: 771bb51ec7f447e5ac1b9989c68b5771.jpg"
+    },
+    {
+        "timestamp": "2026-10-07 14:13:48",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (96.4%), 🔹 ผัดคะน้า (3.2%), 🔹 ยำวุ้นเส้น (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:03:34",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:03:35",
+        "action": "Prediction",
+        "details": "ไม่พบข้อมูล (ความมั่นใจสูงสุด 54.4% <= 75%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:04:12",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:04:13",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (77.2%), 🔹 ปูผัดผงกะหรี่ (8.1%), 🔹 ผัดผักรวมมิตร (4.0%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:14:56",
+        "action": "Upload File",
+        "details": "Uploaded file: ChatGPT Image 19 มิ.ย. 2569 15_23_31.png"
+    },
+    {
+        "timestamp": "2026-10-16 09:14:56",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (99.4%), 🔹 ปูผัดผงกะหรี่ (0.5%), 🔹 ผัดยอดมะระ (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:16:22",
+        "action": "Upload File",
+        "details": "Uploaded file: images (5).jpg"
+    },
+    {
+        "timestamp": "2026-10-16 09:16:22",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ข้าวหมูทอดกระเทียม (91.5%), 🔹 ผัดคะน้า (6.8%), 🔹 แกงจืด (1.3%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:20:51",
+        "action": "Upload File",
+        "details": "Uploaded file: ChatGPT Image 19 มิ.ย. 2569 15_23_31.png"
+    },
+    {
+        "timestamp": "2026-10-16 09:20:52",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ผัดกะเพรา (99.4%), 🔹 ปูผัดผงกะหรี่ (0.5%), 🔹 ผัดยอดมะระ (0.1%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:45:13",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:45:14",
+        "action": "Error",
+        "details": "Prediction failed: list index out of range"
+    },
+    {
+        "timestamp": "2026-10-16 09:45:39",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:45:39",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ต้มยำกุ้ง (100.0%), 🔹 แกงจืด (0.0%), 🔹 ผัดคะน้า (0.0%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:46:19",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:46:20",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (87.4%), 🔹 ผัดผักรวมมิตร (7.6%), 🔹 ต้มยำกุ้ง (2.5%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:47:36",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:47:36",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (79.7%), 🔹 ปูผัดผงกะหรี่ (17.4%), 🔹 ผัดยอดมะระ (1.0%)"
+    },
+    {
+        "timestamp": "2026-10-16 09:59:51",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 09:59:52",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (79.7%), 🔹 ปูผัดผงกะหรี่ (17.4%), 🔹 ผัดยอดมะระ (1.0%)"
+    },
+    {
+        "timestamp": "2026-10-16 10:00:33",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 10:00:33",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (79.7%), 🔹 ปูผัดผงกะหรี่ (17.4%), 🔹 ผัดยอดมะระ (1.0%)"
+    },
+    {
+        "timestamp": "2026-10-16 10:01:15",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 10:01:15",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (79.7%), 🔹 ปูผัดผงกะหรี่ (17.4%), 🔹 ผัดยอดมะระ (1.0%)"
+    },
+    {
+        "timestamp": "2026-10-16 10:01:15",
+        "action": "Allergy Warning",
+        "details": "Allergen found in ยำวุ้นเส้น: หมูสับรวนสุก"
+    },
+    {
+        "timestamp": "2026-10-16 10:08:37",
+        "action": "Upload URL",
+        "details": "Downloaded image from URL"
+    },
+    {
+        "timestamp": "2026-10-16 10:08:40",
+        "action": "Prediction",
+        "details": "Detected: 🏆 ยำวุ้นเส้น (79.7%), 🔹 ปูผัดผงกะหรี่ (17.4%), 🔹 ผัดยอดมะระ (1.0%)"
+    }
+]

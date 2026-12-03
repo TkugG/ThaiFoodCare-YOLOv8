@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Problem Analysis Diagram (PAD) - Mermaid + Draw.io</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ 
+          startOnLoad: true, 
+          theme: 'neutral',
+          flowchart: {
+              curve: 'linear',
+              nodeSpacing: 25,
+              rankSpacing: 40,
+              htmlLabels: true
+          },
+          themeVariables: {
+              background: '#ffffff',
+              primaryColor: '#ffffff',
+              primaryTextColor: '#000000',
+              primaryBorderColor: '#000000',
+              lineColor: '#333333',
+              secondaryColor: '#ffffff',
+              tertiaryColor: '#ffffff',
+              clusterBkg: '#ffffff',
+              clusterBorder: '#444444',
+              defaultLinkColor: '#222222',
+              fontFamily: 'Kanit, sans-serif',
+              fontSize: '13px'
+          }
+      });
+    </script>
+    <style>
+        body { 
+            font-family: 'Kanit', sans-serif; 
+            background-color: #f8f9fa;
+            color: #111;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 {
+            color: #000000;
+            margin-top: 0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+            font-weight: 600;
+        }
+        .btn-group {
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 9px 18px;
+            font-size: 14px;
+            font-family: 'Kanit', sans-serif;
+            border: 1px solid #222;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 500;
+            background-color: #ffffff;
+            color: #000000;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background-color: #111111;
+            color: #ffffff;
+        }
+        .btn-dark {
+            background-color: #212529;
+            color: #ffffff;
+            border-color: #212529;
+        }
+        .btn-dark:hover {
+            background-color: #000000;
+        }
+        .diagram-box {
+            margin: 25px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 24px;
+            background-color: #ffffff;
+            overflow-x: auto;
+            text-align: center;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            font-size: 13px;
+        }
+        .code-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: left;
+            margin-top: 25px;
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            color: #1f2937;
+            position: relative;
+        }
+        .code-box pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 12px;
+            padding: 4px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: #e5e7eb;
+        }
+        .badge-gray {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 12px;
+            background-color: #e5e7eb;
+            color: #374151;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        @media print {
+            body { background: none; padding: 0; }
+            .container { box-shadow: none; border-radius: 0; padding: 0; max-width: 100%; }
+            .btn-group, .code-box, .no-print { display: none !important; }
+            .diagram-box { border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>แผนภาพการวิเคราะห์ปัญหา (Problem Analysis Diagram : PAD)</h2>
+        <span class="badge-gray">รูปแบบ: Grayscale (ขาว-ดำ) ไม่มีสีพื้นหลัง • รองรับ Mermaid.js & Draw.io</span>
+        <p style="color: #4b5563; font-size: 14.5px; margin: 6px 0 16px;">
+            ระบบจำแนกภาพถ่ายอาหารไทย 10 ชนิดและแสดงข้อมูลส่วนผสมด้วยแบบจำลอง YOLOv8
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="btn-group no-print">
+            <a href="pad_diagram.drawio" download="pad_diagram.drawio" class="btn btn-dark">
+                <i class="fa-solid fa-file-code"></i> ดาวน์โหลดไฟล์ .drawio (เปิดใน Draw.io ได้ทันที)
+            </a>
+            <a href="https://app.diagrams.net/" target="_blank" class="btn">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิด Draw.io Online (diagrams.net)
+            </a>
+            <a href="pad_diagram.png" download="pad_diagram.png" class="btn">
+                <i class="fa-solid fa-image"></i> ดาวน์โหลด PNG (300 DPI)
+            </a>
+            <a href="pad_diagram.pdf" download="pad_diagram.pdf" class="btn">
+                <i class="fa-solid fa-file-pdf"></i> ดาวน์โหลด PDF
+            </a>
+            <a href="pad_diagram.svg" download="pad_diagram.svg" class="btn">
+                <i class="fa-solid fa-bezier-curve"></i> ดาวน์โหลด SVG
+            </a>
+            <button onclick="window.print()" class="btn">
+                <i class="fa-solid fa-print"></i> สั่งพิมพ์ / บันทึก PDF
+            </button>
+        </div>
+
+        <!-- Mermaid Diagram View (Grayscale) -->
+        <div class="diagram-box">
+            <div class="mermaid">
+flowchart TD
+    %% Section 1: Effects
+    subgraph EFFECTS ["--- ผลกระทบที่เกิดขึ้น (EFFECTS / CONSEQUENCES) ---"]
+        E1["<b>1. เสี่ยงต่อสุขภาพและการแพ้อาหาร</b><br/>• ไม่ทราบวัตถุดิบและสารก่อภูมิแพ้ในอาหาร<br/>• เสี่ยงอันตรายต่อผู้มีประวัติแพ้อาหารเฉพาะอย่าง<br/>• ขาดความมั่นใจในการเลือกรับประทานอาหาร"]
+        E2["<b>2. อุปสรรคและความผิดพลาดในการสั่งอาหาร</b><br/>• สั่งอาหารไม่ตรงกับความต้องการและรสชาติ<br/>• เกิดความล่าช้าในการสื่อสารกับร้านอาหาร<br/>• สื่อสารผิดพลาดเนื่องจากไม่คุ้นเคยในเมนู"]
+        E3["<b>3. เสียโอกาสด้านการท่องเที่ยวและวัฒนธรรม</b><br/>• ลดทอนประสบการณ์ท่องเที่ยวเชิงอาหาร<br/>• เสียโอกาสเผยแพร่วัฒนธรรมอาหารไทย<br/>• ขาดข้อมูลส่งเสริมเอกลักษณ์สตรีทฟู้ดไทย"]
+    end
+
+    %% Section 2: Core Problem
+    CORE["<b>[ ปัญหาหลักของระบบ (CORE PROBLEM) ]</b><br/><b>ผู้ใช้งานและชาวต่างชาติไม่สามารถระบุชื่อเมนูอาหารไทย<br/>และข้อมูลส่วนประกอบจากภาพถ่ายได้อย่างถูกต้องและรวดเร็ว</b>"]
+
+    %% Section 3: Causes
+    subgraph CAUSES ["--- สาเหตุรากเหง้าของปัญหา (ROOT CAUSES - 4 มิติ) ---"]
+        C1["<b>1. ด้านลักษณะอาหารไทย</b><br/><i>(Food Characteristics)</i><br/>• หลายเมนูมีรูปลักษณ์และสีสันใกล้เคียงกัน<br/>• มุมกล้อง แสง และการจัดแต่งจานหลากหลาย<br/>• อาหารมีส่วนผสมคลุกเคล้าในชามเดียว"]
+        C2["<b>2. ด้านผู้ใช้งานและภาษา</b><br/><i>(Users & Language Barrier)</i><br/>• ขาดความรู้และไม่คุ้นเคยกับอาหารไทย<br/>• อุปสรรคทางภาษา อ่าน/ออกเสียงไม่ได้<br/>• สื่อสารสอบถามข้อมูลวัตถุดิบได้ยาก"]
+        C3["<b>3. ด้านระบบและการค้นหาเดิม</b><br/><i>(Search & Tools Limitations)</i><br/>• ค้นหาด้วยข้อความไม่ได้หากไม่รู้ชื่อเมนู<br/>• ขาดระบบอัตโนมัติจากภาพถ่ายทันที<br/>• ข้อมูลทั่วไปไม่มีสรุปส่วนประกอบอาหาร"]
+        C4["<b>4. ด้านโมเดลและคุณภาพข้อมูล</b><br/><i>(Model & Data Quality)</i><br/>• ชุดข้อมูลบางคลาสไม่สมดุล (Imbalance)<br/>• เสี่ยงเกิด False Positive ในภาพที่ไม่ใช่อาหาร<br/>• ต้องกำหนดเกณฑ์ Threshold > 75%"]
+    end
+
+    %% Section 4: Solution
+    subgraph SOLUTION ["--- แนวทางแก้ไขปัญหาและผลลัพธ์ของระบบ (PROPOSED SOLUTION & OBJECTIVES) ---"]
+        S1["<b>1. แบบจำลอง AI (YOLOv8 Large)</b><br/>• เทรนโมเดลจำแนกอาหารไทย 10 คลาสหลัก<br/>• ใช้ภาพ 3,514 ภาพ (Train 80% / Test 20%)<br/>• เสริมภาพด้วย Data Augmentation<br/>• ให้ผลลัพธ์ค่าความแม่นยำสูง (High Accuracy)"]
+        S2["<b>2. ระบบเว็บแอปพลิเคชัน (Flask + UI)</b><br/>• รองรับทั้งการอัปโหลดภาพ และใส่ URL ภาพ<br/>• รองรับ Quick Link บันทึกลิงก์ที่ใช้บ่อย<br/>• ออกแบบส่วนต่อประสาน Bootstrap 5 เรียบง่าย<br/>• บันทึก System Logs อัตโนมัติ"]
+        S3["<b>3. ระบบตรวจสอบความเชื่อมั่น (Threshold)</b><br/>• กำหนด Confidence Threshold ที่ 75%<br/>• หาก Conf <= 75% ให้แจ้งเตือน 'ไม่พบข้อมูล'<br/>• ป้องกันการทายมั่วกรณีภาพไม่ชัด<br/>• แสดงชื่อเมนูไทย-อังกฤษ และส่วนประกอบ"]
+    end
+
+    %% Linkages
+    C1 --> CORE
+    C2 --> CORE
+    C3 --> CORE
+    C4 --> CORE
+
+    CORE --> E1
+    CORE --> E2
+    CORE --> E3
+
+    CAUSES -.-> SOLUTION
+
+    %% Styling: Pure Grayscale (White fill, Black stroke, Black font)
+    classDef plain fill:#ffffff,stroke:#000000,stroke-width:1.3px,color:#000000,rx:6px,ry:6px;
+    classDef coreStyle fill:#ffffff,stroke:#000000,stroke-width:2.2px,color:#000000,rx:8px,ry:8px;
+
+    class E1,E2,E3,C1,C2,C3,C4,S1,S2,S3 plain;
+    class CORE coreStyle;
+            </div>
+        </div>
+
+        <!-- Mermaid Source Code Box (For Draw.io / Markdown Copy) -->
+        <div class="code-box no-print">
+            <button class="copy-btn" onclick="copyMermaid()"><i class="fa-regular fa-copy"></i> คัดลอกโค้ด Mermaid</button>
+            <div style="font-weight:600; margin-bottom: 8px; color: #111;">
+                <i class="fa-solid fa-code"></i> โค้ด Mermaid สำหรับนำไปวางใน Draw.io (Arrange > Insert > Advanced > Mermaid):
+            </div>
+            <pre id="mermaid-code">flowchart TD
+    subgraph EFFECTS ["--- ผลกระทบที่เกิดขึ้น (EFFECTS / CONSEQUENCES) ---"]
+        E1["<b>1. เสี่ยงต่อสุขภาพและการแพ้อาหาร</b><br/>• ไม่ทราบวัตถุดิบและสารก่อภูมิแพ้ในอาหาร<br/>• เสี่ยงอันตรายต่อผู้มีประวัติแพ้อาหารเฉพาะอย่าง<br/>• ขาดความมั่นใจในการเลือกรับประทานอาหาร"]
+        E2["<b>2. อุปสรรคและความผิดพลาดในการสั่งอาหาร</b><br/>• สั่งอาหารไม่ตรงกับความต้องการและรสชาติ<br/>• เกิดความล่าช้าในการสื่อสารกับร้านอาหาร<br/>• สื่อสารผิดพลาดเนื่องจากไม่คุ้นเคยในเมนู"]
+        E3["<b>3. เสียโอกาสด้านการท่องเที่ยวและวัฒนธรรม</b><br/>• ลดทอนประสบการณ์ท่องเที่ยวเชิงอาหาร<br/>• เสียโอกาสเผยแพร่วัฒนธรรมอาหารไทย<br/>• ขาดข้อมูลส่งเสริมเอกลักษณ์สตรีทฟู้ดไทย"]
+    end
+
+    CORE["<b>[ ปัญหาหลักของระบบ (CORE PROBLEM) ]</b><br/><b>ผู้ใช้งานและชาวต่างชาติไม่สามารถระบุชื่อเมนูอาหารไทย<br/>และข้อมูลส่วนประกอบจากภาพถ่ายได้อย่างถูกต้องและรวดเร็ว</b>"]
+
+    subgraph CAUSES ["--- สาเหตุรากเหง้าของปัญหา (ROOT CAUSES - 4 มิติ) ---"]
+        C1["<b>1. ด้านลักษณะอาหารไทย</b><br/><i>(Food Characteristics)</i><br/>• หลายเมนูมีรูปลักษณ์และสีสันใกล้เคียงกัน<br/>• มุมกล้อง แสง และการจัดแต่งจานหลากหลาย<br/>• อาหารมีส่วนผสมคลุกเคล้าในชามเดียว"]
+        C2["<b>2. ด้านผู้ใช้งานและภาษา</b><br/><i>(Users & Language Barrier)</i><br/>• ขาดความรู้และไม่คุ้นเคยกับอาหารไทย<br/>• อุปสรรคทางภาษา อ่าน/ออกเสียงไม่ได้<br/>• สื่อสารสอบถามข้อมูลวัตถุดิบได้ยาก"]
+        C3["<b>3. ด้านระบบและการค้นหาเดิม</b><br/><i>(Search & Tools Limitations)</i><br/>• ค้นหาด้วยข้อความไม่ได้หากไม่รู้ชื่อเมนู<br/>• ขาดระบบอัตโนมัติจากภาพถ่ายทันที<br/>• ข้อมูลทั่วไปไม่มีสรุปส่วนประกอบอาหาร"]
+        C4["<b>4. ด้านโมเดลและคุณภาพข้อมูล</b><br/><i>(Model & Data Quality)</i><br/>• ชุดข้อมูลบางคลาสไม่สมดุล (Imbalance)<br/>• เสี่ยงเกิด False Positive ในภาพที่ไม่ใช่อาหาร<br/>• ต้องกำหนดเกณฑ์ Threshold > 75%"]
+    end
+
+    subgraph SOLUTION ["--- แนวทางแก้ไขปัญหาและผลลัพธ์ของระบบ (PROPOSED SOLUTION & OBJECTIVES) ---"]
+        S1["<b>1. แบบจำลอง AI (YOLOv8 Large)</b><br/>• เทรนโมเดลจำแนกอาหารไทย 10 คลาสหลัก<br/>• ใช้ภาพ 3,514 ภาพ (Train 80% / Test 20%)<br/>• เสริมภาพด้วย Data Augmentation<br/>• ให้ผลลัพธ์ค่าความแม่นยำสูง (High Accuracy)"]
+        S2["<b>2. ระบบเว็บแอปพลิเคชัน (Flask + UI)</b><br/>• รองรับทั้งการอัปโหลดภาพ และใส่ URL ภาพ<br/>• รองรับ Quick Link บันทึกลิงก์ที่ใช้บ่อย<br/>• ออกแบบส่วนต่อประสาน Bootstrap 5 เรียบง่าย<br/>• บันทึก System Logs อัตโนมัติ"]
+        S3["<b>3. ระบบตรวจสอบความเชื่อมั่น (Threshold)</b><br/>• กำหนด Confidence Threshold ที่ 75%<br/>• หาก Conf <= 75% ให้แจ้งเตือน 'ไม่พบข้อมูล'<br/>• ป้องกันการทายมั่วกรณีภาพไม่ชัด<br/>• แสดงชื่อเมนูไทย-อังกฤษ และส่วนประกอบ"]
+    end
+
+    C1 --> CORE
+    C2 --> CORE
+    C3 --> CORE
+    C4 --> CORE
+
+    CORE --> E1
+    CORE --> E2
+    CORE --> E3
+
+    CAUSES -.-> SOLUTION
+
+    classDef plain fill:#ffffff,stroke:#000000,stroke-width:1.3px,color:#000000,rx:6px,ry:6px;
+    classDef coreStyle fill:#ffffff,stroke:#000000,stroke-width:2.2px,color:#000000,rx:8px,ry:8px;
+
+    class E1,E2,E3,C1,C2,C3,C4,S1,S2,S3 plain;
+    class CORE coreStyle;</pre>
+        </div>
+    </div>
+
+    <script>
+        function copyMermaid() {
+            const code = document.getElementById('mermaid-code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('คัดลอกโค้ด Mermaid เรียบร้อยแล้ว! สามารถนำไปวางใน Draw.io (เมนู Arrange > Insert > Advanced > Mermaid) ได้ทันที');
+            });
+        }
+    </script>
+</body>
+</html>
